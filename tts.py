@@ -3,6 +3,11 @@ from config import twilio_client
 from state import estimate_speech_duration, cleanup_after_delay
 from config import call_states, conversation_states, active_websockets
 
+
+from_number = "+19804487778"  # Must be string with +
+to_number = "+919996420826"   # Must be string with +
+
+
 async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
     """Speak text via Twilio and manage state transitions"""
     print(f"🔊 AI Speaking to {call_sid}: {text}")
@@ -105,6 +110,18 @@ async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
             twilio_client.calls(call_sid).update(status='completed')
         except Exception as e:
             print(f"❌ Failed to end call: {e}")
+        # Send SMS after call ends
+        try:
+            # Attempt to get the caller's number from the call info
+            call_info = twilio_client.calls(call_sid).fetch()
+            twilio_client.messages.create(
+                body="Thanks for calling Chitkara University!",
+                from_=from_number,
+                to=to_number
+            )
+            print(f"📩 SMS sent to {to_number} after call end.")
+        except Exception as e:
+            print(f"❌ Failed to send SMS: {e}")
         if call_sid in call_states:
             del call_states[call_sid]
         if call_sid in conversation_states:

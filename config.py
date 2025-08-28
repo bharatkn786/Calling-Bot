@@ -20,6 +20,7 @@ twilio_client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
 try:
     llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash", google_api_key=GOOGLE_API_KEY)
     print("🔄 Using gemini-1.5-flash model")
+    print(GOOGLE_API_KEY)
 except Exception as e:
     # Fall back to gemini-1.0-pro if flash is rate-limited
     print(f"⚠️ Error initializing gemini-1.5-flash: {e}")

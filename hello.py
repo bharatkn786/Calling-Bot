@@ -17,7 +17,7 @@ async def serve_home(request: Request):
 @app.post("/twiml", response_class=Response)
 async def generate_twiml():
     """Generate TwiML for incoming calls"""
-    stream_url = "wss://inspection-nurses-col-responsibility.trycloudflare.com/twilio-stream"
+    stream_url = "wss://singing-grenada-exclusion-iowa.trycloudflare.com/twilio-stream"
     
     twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
