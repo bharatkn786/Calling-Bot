@@ -32,6 +32,10 @@ DEEPGRAM_URL = (
     "wss://api.deepgram.com/v1/listen?encoding=mulaw&sample_rate=8000&channels=1"
     "&model=nova-2&punctuate=true&interim_results=false&keepalive=true&language=hi"
 )
+# DEEPGRAM_URL = (
+#     "wss://api.deepgram.com/v1/listen?encoding=mulaw&sample_rate=8000&channels=1"
+#     "&model=nova-2&punctuate=true&interim_results=false&keepalive=true&detect_language=true"
+# )
 
 # Global state management
 call_states = {}  # Track call states (SPEAKING/LISTENING/WAITING_INPUT)

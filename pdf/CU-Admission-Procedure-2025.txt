@@ -10,11 +10,16 @@ The university operates two main campuses. The Punjab campus is located on Chand
 
 ### Computer Science Engineering Programs
 
-Bachelor of Engineering in Computer Science Engineering (CSE) is a 4-year program requiring XII with 60% marks or 60% in PCM plus JEE MAINS 2025. The fee structure includes semester 1-2 at rupees 1,50,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,50,000 each, and semester 5-8 at rupees 1,65,000 each.
+Bachelor of Engineering in Computer Science Engineering (BE-CSE) is a 4-year program requiring XII with 60% marks or 60% in PCM plus JEE MAINS 2025. The fee structure includes semester 1-2 at rupees 1,50,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,50,000 each, and semester 5-8 at rupees 1,65,000 each.
 
-Bachelor of Engineering in CSE with AI and ML specialization is a 4-year program with same eligibility as regular CSE. The fees are semester 1-2 at rupees 1,75,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,75,000 each, and semester 5-8 at rupees 1,92,500 each.
+Bachelor of Engineering in CSE(Be-cse) with AI and ML specialization is a 4-year program with same eligibility as regular CSE. The fees are semester 1-2 at rupees 1,75,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,75,000 each, and semester 5-8 at rupees 1,92,500 each.
 
 Bachelor of Engineering in CSE with AI and Future Tech is the premium CSE program for 4 years with same eligibility requirements. The fee structure includes semester 1-2 at rupees 2,25,000 each (includes ETS/CAS charges), semester 3-4 at rupees 2,25,000 each, and semester 5-8 at rupees 2,47,500 each.
+
+
+## Engineering Programs at Himachal Pradesh Campus
+
+Bachelor of Engineering in Computer Science Engineering at HP campus is a 4-year program requiring XII with 60% marks or 60% in PCM plus JEE MAINS 2025. The fee is rupees 90,000 per semester for all 8 semesters.
 
 ### Other Engineering Programs
 
@@ -32,9 +37,8 @@ Bachelor of Engineering in Civil with AI and ML specialization follows identical
 
 Bachelor of Engineering in Mechanical or Electrical with Minor in CSE is slightly higher priced with semester 1-2 at rupees 1,30,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,10,000 each.
 
-## Engineering Programs at Himachal Pradesh Campus
 
-Bachelor of Engineering in Computer Science Engineering at HP campus is a 4-year program requiring XII with 60% marks or 60% in PCM plus JEE MAINS 2025. The fee is rupees 90,000 per semester for all 8 semesters.
+
 
 ## Computer Applications Programs
 

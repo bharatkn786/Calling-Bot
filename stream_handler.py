@@ -756,7 +756,7 @@ async def twilio_stream_websocket(websocket: WebSocket):
                         print(f"📞 NEW CALL CONNECTED: {call_sid}")
 
                         # Wait a bit before expecting input
-                        await asyncio.sleep(5.0)# changed from 8 to 5
+                        await asyncio.sleep(1.0)# changed from 8 to 1
                         if call_sid in call_states:
                             call_states[call_sid] = {
                                 "status": "WAITING_INPUT",
