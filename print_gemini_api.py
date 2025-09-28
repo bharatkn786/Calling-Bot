@@ -10,9 +10,10 @@ print("Env key:", os.getenv("GOOGLE_API_KEY"))
 def test_gemini_api():
     try:
         llm = ChatGoogleGenerativeAI(
-            model="gemini-1.5-flash",
+            model="gemini-2.5-flash",
             google_api_key=os.getenv("GOOGLE_API_KEY")  # explicitly pass key
         )
+       
         query = "give me a pragrpah on frinedship"
         response = llm.invoke(query)
         print("✅ API Key is working!")

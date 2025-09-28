@@ -1,400 +1,153 @@
-# CHITKARA UNIVERSITY FEE STRUCTURE 2025 - SIMPLIFIED
 
-## Contact Information
 
-Chitkara University has multiple contact channels for admissions. The Chandigarh helpline numbers are 95011 05714 and 95011 05715. For Delhi and NCR region, students can call 95993 68734. WhatsApp support is available at 98590 00000. Email inquiries can be sent to admissions@chitkara.edu.in. Students can also give a missed call to 1800 267 1999 for callback services.
-
-The university operates two main campuses. The Punjab campus is located on Chandigarh-Patiala National Highway in Punjab. The Himachal Pradesh campus is situated on Pinjore-Barotiwala National Highway in HP.
-
-## Engineering and Technology Programs at Punjab Campus
-
-### Computer Science Engineering Programs
-
-Bachelor of Engineering in Computer Science Engineering (BE-CSE) is a 4-year program requiring XII with 60% marks or 60% in PCM plus JEE MAINS 2025. The fee structure includes semester 1-2 at rupees 1,50,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,50,000 each, and semester 5-8 at rupees 1,65,000 each.
-
-Bachelor of Engineering in CSE(Be-cse) with AI and ML specialization is a 4-year program with same eligibility as regular CSE. The fees are semester 1-2 at rupees 1,75,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,75,000 each, and semester 5-8 at rupees 1,92,500 each.
-
-Bachelor of Engineering in CSE with AI and Future Tech is the premium CSE program for 4 years with same eligibility requirements. The fee structure includes semester 1-2 at rupees 2,25,000 each (includes ETS/CAS charges), semester 3-4 at rupees 2,25,000 each, and semester 5-8 at rupees 2,47,500 each.
-
-
-## Engineering Programs at Himachal Pradesh Campus
-
-Bachelor of Engineering in Computer Science Engineering at HP campus is a 4-year program requiring XII with 60% marks or 60% in PCM plus JEE MAINS 2025. The fee is rupees 90,000 per semester for all 8 semesters.
-
-### Other Engineering Programs
-
-Bachelor of Engineering in Electronics and Communication is a 4-year program requiring XII with 60% marks or 60% in PCM plus JEE MAINS 2025. The fees are semester 1-2 at rupees 1,20,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,00,000 each.
-
-Bachelor of Engineering in Mechatronics follows the same eligibility and fee structure as Electronics and Communication with semester 1-2 at rupees 1,20,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,00,000 each.
-
-Bachelor of Engineering in Mechanical has identical requirements and fees as Electronics and Communication with semester 1-2 at rupees 1,20,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,00,000 each.
-
-Bachelor of Engineering in Automobile with ARAI follows the same pattern with semester 1-2 at rupees 1,20,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,00,000 each.
-
-Bachelor of Engineering in Electrical has same eligibility and fee structure with semester 1-2 at rupees 1,20,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,00,000 each.
-
-Bachelor of Engineering in Civil with AI and ML specialization follows identical pattern with semester 1-2 at rupees 1,20,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,00,000 each.
-
-Bachelor of Engineering in Mechanical or Electrical with Minor in CSE is slightly higher priced with semester 1-2 at rupees 1,30,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,10,000 each.
-
-
-
-
-## Computer Applications Programs
-
-Bachelor of Computer Applications in AI and Machine Learning is a 3-year program requiring XII with 50% in any stream plus interview. The fees are semester 1-2 at rupees 1,00,000 each (includes ETS/CAS charges) and semester 3-6 at rupees 1,00,000 each.
-
-Bachelor of Computer Applications General program is a 3-year course with same eligibility requirements. The fees are semester 1-2 at rupees 65,000 each (includes ETS/CAS charges) and semester 3-6 at rupees 65,000 each.
-
-Master of Computer Applications is a 2-year program exclusively for Chitkara BCA graduates. The fees are semester 1-2 at rupees 95,000 each (includes ETS/CAS charges) and semester 3-4 at rupees 95,000 each.
-
-## Business and Management Programs
-
-### Bachelor Programs
-
-Bachelor of Business Administration Professional is a 3-year program requiring XII with 50% in any stream plus interview. The fees are semester 1-2 at rupees 70,000 each (includes ETS/CAS charges), semester 3-6 at rupees 77,000 each, and optional honours semester 7-8 at rupees 77,000 each.
-
-Bachelor of Business Administration in Retail Management follows the same eligibility and fee structure as BBA Professional with semester 1-2 at rupees 70,000 each (includes ETS/CAS charges), semester 3-6 at rupees 77,000 each, and honours semester 7-8 at rupees 77,000 each.
-
-Bachelor of Business Administration in Logistics and Supply Chain has identical requirements and fees as other BBA programs with semester 1-2 at rupees 70,000 each (includes ETS/CAS charges), semester 3-6 at rupees 77,000 each, and honours semester 7-8 at rupees 77,000 each.
-
-Bachelor of Business Administration in FinTech and AI with Deloitte follows the same pattern with semester 1-2 at rupees 70,000 each (includes ETS/CAS charges), semester 3-6 at rupees 77,000 each, and honours semester 7-8 at rupees 77,000 each.
-
-Bachelor of Business Administration in Data Science and AI has identical fee structure with semester 1-2 at rupees 70,000 each (includes ETS/CAS charges), semester 3-6 at rupees 77,000 each, and honours semester 7-8 at rupees 77,000 each.
-
-Bachelor of Business Administration in Digital Transformation follows the same pricing with semester 1-2 at rupees 70,000 each (includes ETS/CAS charges), semester 3-6 at rupees 77,000 each, and honours semester 7-8 at rupees 77,000 each.
-
-Bachelor of Business Administration in Aviation has same eligibility and fees with semester 1-2 at rupees 70,000 each (includes ETS/CAS charges), semester 3-6 at rupees 77,000 each, and honours semester 7-8 at rupees 77,000 each.
-
-Bachelor of Commerce is a 3-year program with same eligibility requirements as BBA programs. The fees are semester 1-2 at rupees 70,000 each (includes ETS/CAS charges), semester 3-6 at rupees 77,000 each, and honours semester 7-8 at rupees 77,000 each.
-
-Bachelor of Commerce with ACCA follows identical fee structure with semester 1-2 at rupees 70,000 each (includes ETS/CAS charges), semester 3-6 at rupees 77,000 each, and honours semester 7-8 at rupees 77,000 each.
-
-Bachelor of Arts in Economics with Data Science has consistent pricing throughout with semester 1-2 at rupees 70,000 each (includes ETS/CAS charges), semester 3-6 at rupees 70,000 each, and honours semester 7-8 at rupees 70,000 each.
-
-
-### Premium Business Programs
-
-Integrated MBA (IPM) is a 5-year program requiring XII with 50% in any stream plus interview. The fees are semester 1-2 at rupees 1,50,000 each (includes ETS/CAS charges) and remaining semesters at rupees 1,50,000 each.
-
-Bachelor of Business Administration Honours in Liberal Education is a 4-year program with same eligibility as IPM. The fees are semester 1-2 at rupees 1,50,000 each (includes ETS/CAS charges) and remaining semesters at rupees 1,50,000 each.
-
-
-
-
-##### Global Partnership Programs or aborad programs
-
-### Arizona State University Programs
-
-Bachelor of Engineering in Computer Science with ASU is a 4-year program with transfer option to Arizona State University. The fees are semester 1-2 at rupees 2,75,000 each (includes ETS/CAS charges), semester 3-4 at rupees 2,75,000 each, and semester 5-8 students can either transfer to ASU or continue at Chitkara for rupees 1,65,000 each.
-
-Bachelor of Business Administration in Business Data Analytics with ASU follows similar structure with semester 1-2 at rupees 2,50,000 each (includes ETS/CAS charges), semester 3-4 at rupees 2,50,000 each, and semester 5-8 students can transfer to ASU or continue at Chitkara for rupees 77,000 each.
-
-Bachelor of Business Administration in AI in Business with ASU has same fee structure with semester 1-2 at rupees 2,50,000 each (includes ETS/CAS charges), semester 3-4 at rupees 2,50,000 each, and semester 5-8 students can transfer to ASU or continue at Chitkara for rupees 77,000 each.
-
-### Deakin University Programs
-
-Bachelor of Engineering in Software Engineering with Deakin University offers transfer option with semester 1-2 at rupees 1,80,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,80,000 each, and semester 5-8 students can transfer to Deakin or continue at Chitkara for rupees 1,65,000 each.
-
-Bachelor of Engineering in AI and ML with Deakin follows identical fee structure with semester 1-2 at rupees 1,80,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,80,000 each, and semester 5-8 students can transfer to Deakin or continue at Chitkara for rupees 1,65,000 each.
-
-### Canadian University Programs
-
-Bachelor of Commerce Honours with University of Windsor is a 4-year program with transfer option. The fees are semester 1-2 at rupees 1,80,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,80,000 each, and semester 5-8 students can transfer to Windsor or continue at Chitkara for rupees 75,000 each.
-
-Bachelor of Business Administration in Business Analytics with George Brown College has same fee structure with semester 1-2 at rupees 1,80,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,80,000 each, and semester 5-8 students can transfer to GBC or continue at Chitkara for rupees 75,000 each.
-
-Bachelor of Science in Culinary Management with George Brown College follows identical pricing with semester 1-2 at rupees 1,80,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,80,000 each, and semester 5-8 students can transfer to GBC or continue at Chitkara for rupees 75,000 each.
-
-Bachelor of Business Administration with Trent University has same fee structure with semester 1-2 at rupees 1,80,000 each (includes ETS/CAS charges), semester 3-4 at rupees 1,80,000 each, and semester 5-8 students can transfer to Trent or continue at Chitkara for rupees 75,000 each.
-
-## Health Sciences Programs
-
-### Nursing Programs
-
-Bachelor of Science in Nursing Basic at Punjab campus is a 4-year program requiring XII with 45% in PCB plus test and interview. The fees are semester 1-2 at rupees 80,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 80,000 each.
-
-Bachelor of Science in Nursing Basic at HP campus has same eligibility requirements but different pricing at rupees 65,000 per semester for all 8 semesters.
-
-Bachelor of Science in Post Basic Nursing is a 2-year program requiring XII plus GNM plus RN.RM registration plus interview. The fees are semester 1-2 at rupees 65,000 each (includes ETS/CAS charges) and semester 3-4 at rupees 45,000 each.
-
-Master of Science in Nursing is a 2-year program requiring Bachelor of Science in Nursing with 55% marks plus 1 year experience. The fees are semester 1-2 at rupees 60,000 each (includes ETS/CAS charges) and semester 3-4 at rupees 60,000 each.
-
-### Allied Health Sciences
-
-Bachelor of Science in Allied Healthcare for Medical Laboratory Science, Operation Theatre Technology, or Anesthesia Technology is a 4-year program requiring XII with 50% in PCB plus interview. The fees are semester 1-2 at rupees 60,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 60,000 each.
-
-Bachelor of Science in Allied Healthcare for Medical Radiology and Imaging Technology is a 4-year program requiring XII with 50% in PCB, age between 17-30 years, and interview. The fees are semester 1-2 at rupees 70,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 70,000 each.
-
-Bachelor of Optometry is a 4-year program requiring XII with 50% in PCB or PCM, minimum age 17 years, and interview. The fees are semester 1-2 at rupees 60,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 60,000 each plus rupees 50,000 for equipment kit.
-
-Bachelor of Physiotherapy is a 5-year program requiring XII with 50% in PCB plus interview. The fees are semester 1-2 at rupees 70,000 each (includes ETS/CAS charges) and semester 3-10 at rupees 70,000 each.
-
-Bachelor of Science Honours in Nutrition and Dietetics is a 4-year program requiring XII with 50% in PCB or PCM, minimum age 17 years, and interview. The fees are semester 1-2 at rupees 60,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 60,000 each.
-
-Master of Science in Clinical Embryology is a 2-year program requiring bachelor's degree in Life Sciences with 50% marks. The fees are semester 1-2 at rupees 1,70,000 each (includes ETS/CAS charges) and semester 3-4 at rupees 1,50,000 each.
-
-## Pharmacy Programs
-
-### Punjab Campus Pharmacy Programs
-
-Bachelor of Pharmacy is a 4-year program requiring XII with 50% in PCB or PCM plus interview. The fees are semester 1-2 at rupees 1,00,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,00,000 each.
-
-Master of Pharmacy is a 2-year program requiring Bachelor of Pharmacy with 50% marks plus entrance exam and interview. The fees are semester 1-2 at rupees 1,00,000 each (includes ETS/CAS charges) and semester 3-4 at rupees 1,00,000 each.
-
-Doctor of Pharmacy is a 6-year program requiring XII with 50% in PCB or PCM plus interview. The fees are semester 1-2 at rupees 1,20,000 each (includes ETS/CAS charges) and semester 3-12 at rupees 1,32,000 each.
-
-Doctor of Pharmacy Post Baccalaureate is a 3-year program requiring Bachelor of Pharmacy with 50% marks. The fees are semester 1-2 at rupees 1,20,000 each (includes ETS/CAS charges) and semester 3-6 at rupees 1,32,000 each.
-
-Master of Science in Pharmacovigilance is a 2-year program requiring relevant bachelor's degree with 50% marks plus interview. The fees are semester 1-2 at rupees 85,000 each (includes ETS/CAS charges) and semester 3-4 at rupees 80,000 each.
-
-### Himachal Pradesh Campus Pharmacy Programs
-
-Bachelor of Pharmacy at HP campus is a 4-year program with same eligibility as Punjab campus but different pricing at rupees 70,000 per semester for all 8 semesters.
-
-## Design and Architecture Programs
-
-Bachelor of Architecture is a 5-year program requiring XII with 45% marks including Physics, Mathematics, and one science subject plus NATA qualification. The fees are semester 1-2 at rupees 1,00,000 each (includes ETS/CAS charges) and semester 3-10 at rupees 1,00,000 each.
-
-Bachelor of Design in Interior Design is a 4-year program requiring XII with 50% in any stream plus UCEED and interview. The fees are semester 1-2 at rupees 1,50,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,50,000 each.
-
-Bachelor of Design in Animation, Fashion Design, UX-UI Design, Communication Design, or Product Design are 4-year programs requiring XII with 50% in any stream plus CUDAT, interview, and UCEED. The fees are semester 1-2 at rupees 1,50,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,50,000 each.
-
-Bachelor of Fine Arts is a 4-year program with same eligibility and fee structure as other design programs with semester 1-2 at rupees 1,50,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 1,50,000 each.
-
-Master of Design in User Experience UX-UI is a 2-year program requiring graduation with 50% marks plus interview. The fees are semester 1-2 at rupees 1,50,000 each (includes ETS/CAS charges) and semester 3-4 at rupees 1,50,000 each.
-
-## Hospitality Programs
-
-Bachelor of Science in Hospitality Administration is a 3-year program requiring XII in any stream plus interview. The fees are semester 1-2 at rupees 70,000 each (includes ETS/CAS charges) and semester 3-6 at rupees 77,000 each.
-
-Bachelor of Science in Culinary Arts is a 3-year program with same eligibility requirements as Hospitality Administration. The fees are semester 1-2 at rupees 1,10,000 each (includes ETS/CAS charges) and semester 3-6 at rupees 1,21,000 each.
-
-Bachelor of Science in Bakery and Pastry Arts follows the same eligibility and fee structure as Culinary Arts with semester 1-2 at rupees 1,10,000 each (includes ETS/CAS charges) and semester 3-6 at rupees 1,21,000 each.
-
-## Maritime Studies
-
-Bachelor of Science in Nautical Science is a 3-year program requiring XII with 60% in PCM and 50% in English, medical fitness certificate, age maximum 23 years, and no color blindness. The fees are semester 1-2 at rupees 1,75,000 each (includes ETS/CAS charges) and semester 3-6 at rupees 1,75,000 each.
-
-## Law Programs
-
-Bachelor of Arts LLB Honours is a 5-year program requiring Indian nationality and XII with 50% aggregate marks. The fees are semester 1-2 at rupees 1,00,000 each (includes ETS/CAS charges) and semester 3-10 at rupees 1,00,000 each.
-
-## Education Programs
-
-Bachelor of Education is a 2-year program requiring graduation or post-graduation with 50% marks. The fees are semester 1-2 at rupees 40,000 each (includes ETS/CAS charges) and semester 3-4 at rupees 40,000 each.
-
-Bachelor of Arts Bachelor of Education Integrated ITEP is a 4-year program requiring XII with 50% marks plus NCET by NTA. The fees are semester 1-2 at rupees 50,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 50,000 each.
-
-## Psychology Programs
-
-Bachelor of Arts in Psychology is a 3-year program requiring XII with 50% in any stream plus interview. The fees are semester 1-2 at rupees 70,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 77,000 each.
-
-Bachelor of Science in Psychology has same eligibility and fee structure as BA Psychology with semester 1-2 at rupees 70,000 each (includes ETS/CAS charges) and semester 3-8 at rupees 77,000 each.
-
-Master of Science in Psychology is a 2-year program requiring graduation with 50% in any stream plus interview. The fees are semester 1-2 at rupees 70,000 each (includes ETS/CAS charges) and semester 3-4 at rupees 77,000 each.
-
-## Media Programs
-
-Bachelor of Arts in Journalism and Mass Communication with AI Specialization is a 3-year program requiring XII in any stream plus interview. The fees are semester 1-2 at rupees 70,000 each (includes ETS/CAS charges) and semester 3-6 at rupees 70,000 each.
-
-## Important Information
-
-### Fee Structure Components
-
-The asterisk symbol in fee structures indicates inclusion of rupees 20,000 for Educational Technology Services ETS and Career Advancement Services CAS in the first 2 semesters. ETS charges are payable at the time of admission. CAS charges are payable with the second semester fee. Honours degree option adds 2 additional semesters after completing 3-year programs.
-
-### Admission Requirements
-
-Engineering programs require JEE MAINS 2025 either January or April session as mandatory. Age eligibility for engineering programs restricts admission to candidates born on or after October 01, 2003. Required documents include Class X and XII certificates, migration certificate, JEE rank card, Aadhaar card, character certificate, and medical fitness certificate. Students must maintain 75% attendance to be eligible for university examinations. All Bachelor of Engineering students are required to have laptops.
-
-### Reservations
-
-Himachal Pradesh campus reserves 25% seats for HP domicile candidates. Punjab campus reserves 15% seats for Punjab domicile candidates. Reservations for SC, ST, OBC, and physically handicapped categories are available as per respective state policies.
-
-### Additional Notes
-
-All fee structures are subject to revision by the university. Regular updates are available on the official websites www.chitkara.edu.in and www.chitkarauniversity.edu.in. Students should verify current fee structures before making final decisions.
-
-
-
-
-##### facilities provided by chitkara university
-Chitkara University provides a wide range of academic, sports, and general facilities including high-tech labs, libraries, a Wi-Fi campus, hostels, and health services. For sports, there are indoor and outdoor facilities for cricket, football, basketball, tennis, badminton, swimming, and a modern gym. General campus amenities include auditoriums, cafeterias, banks, ATMs, and a transport facility for students.
- 
-Academic Facilities
-Libraries: Well-stocked libraries with a wide range of books, journals, and digital resources, including online databases like Science Direct and EBSCO, plus a video conferencing facility. 
-Laboratories: High-tech labs equipped for various academic departments, including those for Pharmacy, Engineering, and Hospitality. 
-Classrooms: State-of-the-art classrooms equipped for modern teaching. 
-Wi-Fi Campus: A campus-wide Wi-Fi network for easy internet access. 
-Sports & Recreation Facilities
-Outdoor Sports: Facilities for athletics, cricket, football, basketball, tennis, and volleyball. 
-Indoor Sports: Badminton courts, table tennis, chess, carrom, and other board games are available. 
-Gymnasiums: Well-equipped fitness and strength conditioning centers for students. 
-Swimming Pool: A swimming pool facility for recreation and training. 
-Aerobics and Dance: Facilities for aerobics and dance classes. 
-Student Life & Amenities
-Hostels: Separate hostel facilities for boys and girls with amenities like common rooms, TV, and indoor games. 
-Cafeterias: On-campus cafeterias for dining. 
-Banks and ATMs: Branches of nationalized banks like Punjab National Bank (PNB) and UCO Bank on campus, along with ATMs for convenient banking. 
-Transport: Bus services running on pre-determined routes from nearby cities and towns like Chandigarh, Mohali, and Panchkula. 
-Health Services: Medical facilities, including a comprehensive insurance policy for students and staff, as well as counseling and psychological services. 
-Auditoriums: Modern auditoriums available for various events and functions. 
-
-
-
-####Overview
-In the year 2002, Chitkara Educational Trust established its Punjab campus 30 kilometres from Chandigarh, on the Chandigarh–Patiala National Highway. In the year 2010 Chitkara University was established by the Punjab State Legislature under “The Chitkara University Act”.
-
-Chitkara University, the best university in Punjab is a government-recognised university with the right to confer degrees as per the Sections 2(f) and 22(1) of the UGC Act, 1956.
-
-The sprawling campus of the University is equidistant from Chandigarh, Mohali, Panchkula, Ambala and Patiala. The University offers multi-disciplinary programs, all of which are designed to be industry-relevant. As a result of this student-centric approach, Chitkara University is renowned as one of the best private universities in the North India region. From business management programs to programs in nursing and medical laboratory technologies; and from computer science, electronics and mechanical engineering programs, to hotel management and architecture—Chitkara University, Punjab is a veritable cornucopia of educational services.
-
-The Curriculum is delivered in spacious, amphitheatre-style classrooms—fitted with modern information and communication technology (ICT) equipment—and in well-equipped, modern laboratories. Additionally, students are encouraged—and provided relevant facilities—to participate in co-curricular and extra-curricular activities through various clubs and societies on the campus.
-
-It is because of the cumulative effect of an elaborate in-campus academic infrastructure; strong national and international collaborations; and a robust on-campus recruitment record—including regular recruitment by reputed blue-chip companies—that the University finds favour with national as well as international students.
-
-A healthy number of foreign students regularly study at the campus and number of them also visits on exchange programs, adding to the cultural diversity found on campus. The University in Punjab provides several opportunities for local students, too, to visit foreign universities and institutions on such exchange programs, thereby helping them receive invaluable international exposure.
-
-The University has at the centre of its philosophical core the commitment to excellence in education. It is the strong academic heritage of the University, and such firmness on matters of principles that has seen it grow from strength to strength in such a short span of time.
-
-Vision
-To be a globally recognised organisation promoting academic excellence through interdisciplinary applied research and to expand realms of knowledge through innovation.
-
-Mission
-To carry out the academic processes in accordance with global standards through active teacher-student-industry participation.
-To promote research, innovation and entrepreneurship in collaboration with industry, research laboratories and academic institutions of global repute.
-To inculcate high moral, ethical and professional values amongst our students, faculty & staff.
-To contribute in building skillful society.
-Our Logo
-logo_new
-EXPLORE YOUR POTENTIAL
-Our logo depicts the arrows in soaring heights, promising everlasting progress. It also illustrates the interlinking of our key stakeholders namely Students, Parents, Faculty, Alumni, Industry and Society as a whole, working in synergy towards a common goal which is the “Everlasting Success of Each Chitkara Student and creating them as responsible citizens”. The colour Red denotes Energy & Passion to “Explore Our Potential”.
-Our Charter
-The learning environment at Chitkara University represents unique blend of distinguished faculty, brilliant and intellectual students with a proactive collaboration with industry. All stakeholders at Chitkara University abide by our charter.
-
-
-######Hostels
-Chitkara University provides thoughtfully designed on-campus hostel facilities that ensure a safe, comfortable, and enriching living environment for students. Separate residential blocks for male and female students are maintained to high standards, offering a secure space conducive to academic focus and personal growth.
-
-Each hostel is equipped with essential modern amenities including solar-powered water heating systems, purified drinking water stations, and high-speed internet access in every room—supporting both sustainability and digital connectivity. Common areas are regularly sanitised, and dedicated housekeeping services help maintain a hygienic and orderly setting.
-
-Located within a serene and eco-friendly campus, the hostels offer a harmonious balance between study and relaxation. With 24/7 security, responsive wardens, and a strong emphasis on community living, students benefit from a home-like atmosphere that encourages independence, responsibility, and lifelong friendships.
-
-
-##Medical Centre
-Chitkara University’s fully equipped 24-hour medical centre provides comprehensive primary healthcare services to students, faculty, and staff. Qualified medical professionals staff the facility and offer continuous medical support for both routine health concerns and emergency care.
-
-Services include first aid, outpatient treatment, medical consultations, and referrals to specialist care when required. The medical centre also plays a key role in promoting preventive healthcare through regular wellness initiatives, health education, and counselling services.
-
-With a focus on both physical and mental well-being, the centre ensures timely medical attention and fosters a safe, healthy, and supportive campus environment—reflecting the university’s commitment to holistic student welfare.
-
-
-##Transport Services
-Chitkara University provides a well-organised and dependable transport service to facilitate smooth and safe travel for students and staff. A dedicated fleet of university-owned, air-conditioned buses operates on multiple routes, connecting the campus with key residential hubs including Chandigarh, Mohali, Panchkula, Manimajra, Zirakpur, Dera Bassi, Pinjore, and Kalka.
-
-These buses run on a fixed daily schedule, ensuring timely pick-up and drop-off to support academic punctuality. With trained drivers, regular vehicle maintenance, and GPS-enabled tracking, the transport system upholds high standards of safety, comfort, and efficiency.
-
-By offering this convenient and secure travel solution, Chitkara University enables students to fully engage in their academic and campus life without the stress of daily commuting.
-
-##Banking Facilities
-To support the financial needs of its campus community, Chitkara University hosts an on-campus extension counter of UCO Bank, offering a full suite of essential banking services during working hours. Whether it’s managing tuition fee payments, handling deposits, or accessing basic banking assistance, students and staff benefit from convenient, on-campus access.
-
-Additionally, a 24/7 ATM is available to ensure uninterrupted access to cash withdrawals and other ATM-based transactions. These facilities eliminate the need for off-campus travel for routine banking, ensuring secure, efficient, and time-saving financial services within the university premises.
-
-
-###placements
-
-## be cse
-Chitkara University has a strong B.E. CSE placement record, with a claimed placement rate of over 90-100% and a significant number of top companies recruiting its graduates, such as Microsoft, Amazon, Deloitte, Infosys, and Wipro. The average CSE package reported in 2023 was around 7-9 LPA, while the highest packages offered can range from 40 LPA to even higher internationally. The university offers comprehensive placement support, including industry mentoring and training programs, to help students secure roles in technology, cybersecurity, and other fields.
- 
-Key Highlights of B.E. CSE Placements
-High Placement Rate:
-The university consistently claims a high placement rate, with many sources reporting over 90-100% placement for engineering students. 
-Top Companies:
-A wide array of leading technology and consulting firms recruit from Chitkara, including Microsoft, Amazon, Deloitte, Infosys, Wipro, Cognizant, and HCL. 
-Salary Packages:
-Average Package: The average placement package for CSE students, as of 2023, was reported to be around 7-9 LPA. 
-Highest Package: The highest packages can vary, but they often go above 40 LPA for domestic offers, with some international offers reaching even higher amounts. 
-Diverse Roles:
-Engineering graduates typically secure roles in technology, software development, cybersecurity, and innovation-focused areas. 
-Industry Readiness:
-Chitkara University emphasizes preparing students for the job market through a comprehensive placement training program and strong industry collaborations. 
-Placement Support Services
-Career Development Cell:
-The university's dedicated Career Development Cell assists with resume building, interview preparation, and providing industry mentoring. 
-Internships:
-Students are encouraged to participate in internships, which often provide practical experience and can lead to full-time job conversions. 
-Industry Interaction:
-Students have opportunities to interact with professionals from various fields, building contacts and staying updated on industry trends. 
-
-
-
-
-##MBA
-
-Chitkara University reported strong placements across its branches, with the B.Tech 2023-24 placement 
-seeing 1,597 out of 1,999 students placed with a median salary of Rs 9.72 LPA. Other branches also showed significant placements, including MBA students with a 2023-24 median salary of Rs 11.5 LPA,
-B.Arch students in 2021 with a median salary of INR 5.50 LPA, and B. Pharm students in 2021 with a median salary of INR 7 LPA. Companies like Microsoft, HP, Google, Amazon, and Wipro actively recruit from the university for roles in IT, Assurance, Operations, and more, making placements excellent 
-across various disciplines.
-
-over
-72%
-Chitkara Graduates
-earn higher salary
-than market average
-
-
-Industry Partnerships & MOUs
-Our robust industry engagement model is built on 300+ strategic MOUs with leading organisations across multiple sectors. These collaborations help shape career-ready graduates through co-created curricula, live corporate projects, and direct recruitment pipelines. Immersive experiences, industry certifications, and guest mentorship makes our students stand out in hiring.
-
-Key Industry Partners:
-
-amazon
-bosh
-capgemini
-cognizant
-deloitte
-EY
-fortis
-gt
-hcl
-infosys
-siemens
-wipro
-
-Research Labs & Facilities
-Chitkara University is committed to fostering a culture of research and innovation through state-of-the-art research labs in Al, Data Science, Cybersecurity, Robotics, and Pharmaceutical Sciences. Our research ecosystem enables students and faculty to work on breakthrough technologies, collaborate with global institutions, and contribute to industry-focused Research and Development.
-
-Industry & Research Collaborators:
-
-amazon
-bosh
-capgemini
-cognizant
-deloitte
-EY
-fortis
-gt
-hcl
-infosys
-siemens
-wipro
-
-Centres of Excellence
-Chitkara University's Centres of Excellence (CoEs) serve as the epicentre of industry-academia collaboration, equipping students with cutting-edge skills, industry-recognised certifications, and exposure to real-world challenges. Each CoE is established in partnership with global leaders, ensuring students get hands-on training, live projects, and access to the latest technology.
-
-COE Partners:
-
-amazon
-bosh
-capgemini
-cognizant
-deloitte
-EY
-fortis
-gt
-hcl
-infosys
-siemens
-wipro
+### **University Overview & Contact Information**
+
+Chitkara University is a government-recognized private university established under "The Chitkara University Act" by the Punjab State Legislature. It holds the right to confer degrees as per Sections 2(f) and 22(1) of the UGC Act, 1956, and is renowned as a leading private university in North India.
+
+* **Vision**: To be a globally recognized organization promoting academic excellence through interdisciplinary applied research and to expand realms of knowledge through innovation.
+* **Mission**: To align academic processes with global standards, promote research and entrepreneurship with global partners, and instill high moral, ethical, and professional values in students.
+
+#### **Campuses**
+* **Punjab Campus**: Located on the Chandigarh-Patiala National Highway, Punjab.
+* **Himachal Pradesh Campus**: Situated on the Pinjore-Barotiwala National Highway, Himachal Pradesh.
+
+#### **Admission Helplines**
+* **Chandigarh**: 95011 05714, 95011 05715
+* **Delhi/NCR**: 95993 68734
+* **WhatsApp**: 98590 00000
+* **Email**: admissions@chitkara.edu.in
+* **Missed Call Service**: 1800 267 1999
+
+---
+
+### **General Admission Policies & Important Notes**
+
+* **Engineering Admissions**: Admission to B.E. programs requires a valid score from **JEE MAINS 2025** (either January or April session). Candidates must have been born on or after **October 01, 2003**. A laptop is mandatory for all B.E. students.
+* **Required Documents**: All applicants need Class X and XII mark sheets, migration certificate, character certificate, medical fitness certificate, Aadhaar card, and the relevant entrance exam rank card (e.g., JEE, NATA).
+* **Fee Structure Note**: The fees for the first two semesters include a one-time charge of ₹20,000 for **Educational Technology Services (ETS)** and **Career Advancement Services (CAS)**. All fees are subject to revision by the university.
+* **Attendance**: A minimum of 75% attendance is mandatory to be eligible for university examinations.
+* **Seat Reservations**:
+    * **Punjab Campus**: 15% of seats are reserved for students with a Punjab domicile.
+    * **Himachal Pradesh Campus**: 25% of seats are reserved for students with an HP domicile.
+    * Reservations for SC/ST/OBC and other categories are as per respective state government policies.
+
+---
+
+### **Detailed Academic Programs & Fee Structure for 2025**
+
+#### **Engineering and Technology Programs (Punjab Campus)**
+*Eligibility for all B.E. programs: Class XII with 60% marks (or 60% in PCM) + JEE MAINS 2025.*
+
+* **Bachelor of Engineering in Computer Science (BE-CSE)** (4 Years)
+    * **Fees**: ₹1,50,000 per semester (Sem 1-4); ₹1,65,000 per semester (Sem 5-8).
+* **Bachelor of Engineering in CSE (AI & ML Specialization)** (4 Years)
+    * **Fees**: ₹1,75,000 per semester (Sem 1-4); ₹1,92,500 per semester (Sem 5-8).
+* **Bachelor of Engineering in CSE (AI & Future Tech)** (4 Years)
+    * **Fees**: ₹2,25,000 per semester (Sem 1-4); ₹2,47,500 per semester (Sem 5-8).
+* **Bachelor of Engineering (Electronics & Comm. / Mechatronics / Mechanical / Electrical)** (4 Years)
+    * **Fees**: ₹1,20,000 per semester (Sem 1-2); ₹1,00,000 per semester (Sem 3-8).
+* **Bachelor of Engineering in Automobile (with ARAI)** (4 Years)
+    * **Fees**: ₹1,20,000 per semester (Sem 1-2); ₹1,00,000 per semester (Sem 3-8).
+* **Bachelor of Engineering in Civil (AI & ML Specialization)** (4 Years)
+    * **Fees**: ₹1,20,000 per semester (Sem 1-2); ₹1,00,000 per semester (Sem 3-8).
+* **Bachelor of Engineering in Mechanical or Electrical (Minor in CSE)** (4 Years)
+    * **Fees**: ₹1,30,000 per semester (Sem 1-2); ₹1,10,000 per semester (Sem 3-8).
+
+#### **Engineering Programs (Himachal Pradesh Campus)**
+*Eligibility for B.E. program: Class XII with 60% marks (or 60% in PCM) + JEE MAINS 2025.*
+
+* **Bachelor of Engineering in Computer Science (BE-CSE)** (4 Years)
+    * **Fees**: ₹90,000 per semester for all 8 semesters.
+
+#### **Computer Applications Programs**
+
+* **Bachelor of Computer Applications (BCA) - AI & Machine Learning** (3 Years)
+    * **Eligibility**: Class XII with 50% in any stream, followed by an interview.
+    * **Fees**: ₹1,00,000 per semester for all 6 semesters.
+* **Bachelor of Computer Applications (BCA) - General** (3 Years)
+    * **Eligibility**: Class XII with 50% in any stream, followed by an interview.
+    * **Fees**: ₹65,000 per semester for all 6 semesters.
+* **Master of Computer Applications (MCA)** (2 Years)
+    * **Eligibility**: Exclusively for Chitkara University BCA graduates.
+    * **Fees**: ₹95,000 per semester for all 4 semesters.
+
+#### **Business and Management Programs**
+*Eligibility for all BBA & B.Com programs: Class XII with 50% in any stream, followed by an interview. All 3-year programs have an optional 1-year Honours extension (Sem 7-8).*
+
+* **BBA (Professional / Retail / Logistics / FinTech & AI / Data Science & AI / Digital Transformation / Aviation)** (3 Years)
+    * **Fees**: ₹70,000 per semester (Sem 1-2); ₹77,000 per semester (Sem 3-8 for Honours).
+* **Bachelor of Commerce (B.Com) (General or with ACCA)** (3 Years)
+    * **Fees**: ₹70,000 per semester (Sem 1-2); ₹77,000 per semester (Sem 3-8 for Honours).
+* **Bachelor of Arts (B.A.) in Economics with Data Science** (3 Years)
+    * **Fees**: ₹70,000 per semester (Sem 1-2); ₹70,000 per semester (Sem 3-8 for Honours).
+* **Integrated MBA (IPM)** (5 Years)
+    * **Eligibility**: Class XII with 50% in any stream, followed by an interview.
+    * **Fees**: ₹1,50,000 per semester for all 10 semesters.
+* **BBA Honours in Liberal Education** (4 Years)
+    * **Eligibility**: Class XII with 50% in any stream, followed by an interview.
+    * **Fees**: ₹1,50,000 per semester for all 8 semesters.
+
+#### **Global Partnership Programs**
+*These programs offer a pathway to transfer to the partner university after 2 years.*
+
+* **B.E. in Computer Science (with Arizona State University)** (4 Years)
+    * **Fees**: ₹2,75,000/sem (Sem 1-4). Continue at Chitkara for ₹1,65,000/sem (Sem 5-8) or transfer.
+* **BBA in Business Data Analytics or AI in Business (with Arizona State University)** (4 Years)
+    * **Fees**: ₹2,50,000/sem (Sem 1-4). Continue at Chitkara for ₹77,000/sem (Sem 5-8) or transfer.
+* **B.E. in Software Engg. or AI & ML (with Deakin University)** (4 Years)
+    * **Fees**: ₹1,80,000/sem (Sem 1-4). Continue at Chitkara for ₹1,65,000/sem (Sem 5-8) or transfer.
+* **B.Com (Hons) with University of Windsor** (4 Years)
+    * **Fees**: ₹1,80,000/sem (Sem 1-4). Continue at Chitkara for ₹75,000/sem (Sem 5-8) or transfer.
+* **BBA / B.Sc Programs (with George Brown College & Trent University)** (4 Years)
+    * **Fees**: ₹1,80,000/sem (Sem 1-4). Continue at Chitkara for ₹75,000/sem (Sem 5-8) or transfer.
+
+#### **Health Sciences, Pharmacy & Other Professional Programs**
+*This section includes a wide range of programs with specific eligibility criteria.*
+
+* **B.Sc. in Nursing (Basic)** (4 Years)
+    * **Punjab Campus Fees**: ₹80,000 per semester.
+    * **HP Campus Fees**: ₹65,000 per semester.
+* **Bachelor of Pharmacy (B.Pharm)** (4 Years)
+    * **Punjab Campus Fees**: ₹1,00,000 per semester.
+    * **HP Campus Fees**: ₹70,000 per semester.
+* **Doctor of Pharmacy (Pharm.D)** (6 Years)
+    * **Fees**: ₹1,20,000 per semester (Sem 1-2); ₹1,32,000 per semester (Sem 3-12).
+* **Bachelor of Architecture (B.Arch)** (5 Years)
+    * **Eligibility**: Class XII with 45% (PCM/Science) + NATA qualification.
+    * **Fees**: ₹1,00,000 per semester.
+* **Bachelor of Design (B.Des)** in Interior, Animation, Fashion, UX-UI, Communication, or Product Design (4 Years)
+    * **Eligibility**: Class XII with 50% + CUDAT/UCEED and interview.
+    * **Fees**: ₹1,50,000 per semester.
+* **B.A. LLB (Honours)** (5 Years)
+    * **Eligibility**: Indian Nationality, Class XII with 50% marks.
+    * **Fees**: ₹1,00,000 per semester.
+* **Bachelor of Education (B.Ed)** (2 Years)
+    * **Fees**: ₹40,000 per semester.
+* ... *and various other programs in Allied Health, Hospitality, Media, and Psychology with fees ranging from ₹50,000 to ₹1,75,000 per semester depending on the course.*
+
+---
+
+### **Campus Facilities & Student Life**
+
+Chitkara University provides a comprehensive range of facilities to support academic and personal growth.
+
+* **Academic Facilities**: Modern libraries with digital access (Science Direct, EBSCO), high-tech laboratories for all departments, state-of-the-art classrooms, and a campus-wide Wi-Fi network.
+* **Hostels**: Secure, separate on-campus hostels for boys and girls with amenities like common rooms, TV, high-speed internet, and solar-powered hot water.
+* **Sports & Recreation**: Extensive facilities including a swimming pool, modern gymnasiums, and grounds/courts for cricket, football, basketball, tennis, volleyball, and badminton.
+* **Health Services**: A fully equipped 24-hour medical centre provides primary healthcare, first aid, and emergency care. A comprehensive insurance policy covers students and staff.
+* **General Amenities**: On-campus cafeterias, auditoriums, transport services connecting to Chandigarh, Mohali, and other nearby towns, and banking facilities with an on-campus UCO Bank counter and a 24/7 ATM. 
+
+---
+
+### **Placements & Industry Collaboration**
+
+Chitkara University maintains a strong focus on making students industry-ready, reflected in its placement records and corporate partnerships.
+
+* **Placement Highlights**:
+    * The university claims over a 90% placement rate for engineering students.
+    * **2023-24 B.Tech Median Salary**: ₹9.72 LPA.
+    * **2023-24 MBA Median Salary**: ₹11.5 LPA.
+    * **B.E. CSE Highest Packages**: Often range above ₹40 LPA.
+* **Industry Partnerships**: The university has over **300+ MOUs** and collaborations with leading global companies for curriculum development, guest lectures, live projects, and recruitment.
+* **Key Partners & Recruiters**: **Microsoft, Amazon, Deloitte, Infosys, Wipro, Google, HCL, Cognizant, Capgemini, Bosch, Siemens, EY, and Fortis**.
+* **Career Support**: A dedicated Career Development Cell provides comprehensive support, including resume building, interview preparation, industry mentoring, and internship assistance.
