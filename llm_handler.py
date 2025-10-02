@@ -929,7 +929,13 @@ async def process_university_query(call_sid: str, user_input: str):
                 asyncio.to_thread(lambda: query_llm_with_data(translated_input, conversation_context, call_sid=call_sid)),
                 timeout=30.0
             )
+            
+            # Validate response
+            if not response or response.strip() == "":
+                response = "I'm sorry, I couldn't generate a proper response. Could you please repeat your question?"
+            
             print(f"🤖 Improved RAG-enhanced response: {response}")
+            
         except asyncio.TimeoutError:
             print(f"⏰ RAG query timeout after 20 seconds")
             response = "I'm having trouble processing your request right now. Could you please repeat your question?"
@@ -972,6 +978,27 @@ async def process_university_query(call_sid: str, user_input: str):
     print(f"🔍 DEBUG - Updated conversation history after adding new exchange")
 
     # Translate response back if needed
+    # // it is translating the english response from gemini...if the detected or user language is non english then it will convert it into that language and passed it to tts
+    if detected_lang != 'en':
+        try:
+            # Use robust translation with timeout and retry
+            translated_response = await translate_from_english(response, detected_lang)
+            print(f"🔄 Translated response to {detected_lang}: {translated_response}")
+            
+            response = translated_response
+        except Exception as e:
+            print(f"⚠️ Response translation error: {e}")
+    
+    # Check call status before speaking
+    try:
+        from config import twilio_client
+        call_info = twilio_client.calls(call_sid).fetch()
+        if call_info.status not in ['in-progress', 'ringing']:
+            print(f"⚠️ Call {call_sid} not active before response TTS (status: {call_info.status}), skipping")
+            return
+    except Exception as e:
+        print(f"❌ Error checking call status before response: {e}")
+        return
 
     # // it is translating the english response from gemini...if the detected or user language is non english then it will convert it into that language and passed it to tts
     if detected_lang != 'en':

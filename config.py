@@ -73,14 +73,19 @@ try:
 except Exception as e:
     # Fall back to gemini-1.0-pro if flash is rate-limited
     print(f"⚠️ Error initializing gemini-2.5-flash: {e}")
-    print("🔄 Falling back to gemini-1.0-pro model")
-    llm = ChatGoogleGenerativeAI(model="gemini-1.0-pro", google_api_key=GOOGLE_API_KEY)
+    # print("🔄 Falling back to gemini-1.0-pro model")
+    # llm = ChatGoogleGenerativeAI(model="gemini-1.0-pro", google_api_key=GOOGLE_API_KEY)
 
 # Deepgram WebSocket URL with proper parameters
 DEEPGRAM_URL = (
     "wss://api.deepgram.com/v1/listen?encoding=mulaw&sample_rate=8000&channels=1"
-    "&model=nova-2&punctuate=true&interim_results=false&keepalive=true&language=hi"
+    "&model=nova-2&punctuate=true&interim_results=true&keepalive=true"
+    "&language=hi&vad_events=true&smart_format=true"
 )
+# DEEPGRAM_URL = (
+#     "wss://api.deepgram.com/v1/listen?encoding=mulaw&sample_rate=8000&channels=1"
+#     "&model=nova-2&punctuate=true&interim_results=false&keepalive=true&language=hi"
+# )
 # DEEPGRAM_URL = (
 #     "wss://api.deepgram.com/v1/listen?encoding=mulaw&sample_rate=8000&channels=1"
 #     "&model=nova-2&punctuate=true&interim_results=false&keepalive=true&detect_language=true"

@@ -623,6 +623,17 @@ async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
         return
 
     try:
+        # Validate text input
+        if not text or text.strip() == "":
+            print(f"⚠️ Empty text provided for TTS, skipping")
+            return
+        
+        # Escape XML characters to prevent parsing errors
+        import html
+        escaped_text = html.escape(text)
+        print(f"🔧 Original text: {text[:100]}...")
+        print(f"🔧 Escaped text: {escaped_text[:100]}...")
+            
         # Check if the call has a detected language stored
         language_code = "en-US"  # Default language
         
@@ -656,7 +667,7 @@ async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
             call = twilio_client.calls(call_sid).update(
                 twiml=f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say language="{language_code}" voice="Google.hi-IN-Chirp3-HD-Aoede">{text}</Say>
+  <Say language="{language_code}" voice="Google.hi-IN-Chirp3-HD-Aoede">{escaped_text}</Say>
   <Pause length="3600"/>
 </Response>"""
             )
@@ -665,18 +676,22 @@ async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
             call = twilio_client.calls(call_sid).update(
                 twiml=f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="alice" language="{language_code}">{text}</Say>
+  <Say voice="alice" language="{language_code}">{escaped_text}</Say>
   <Pause length="3600"/>
 </Response>"""
             )
         print(f"🗣️ Speaking via TwiML using {language_code}: {text}")
     except Exception as e:
         print(f"❌ TwiML update failed: {e}")
-        if "not in-progress" in str(e) or "Cannot redirect" in str(e):
-            print(f"🧹 Call {call_sid} ended, cleaning up state")
+        error_str = str(e).lower()
+        if any(error_type in error_str for error_type in ["not in-progress", "cannot redirect", "completed", "canceled", "failed"]):
+            print(f"🧹 Call {call_sid} ended/failed, cleaning up state")
             # Use state manager to clean up
             state_manager.end_call(call_sid)
             return
+        else:
+            print(f"🗣️ Unexpected TTS error, continuing: {e}")
+            # Don't return here - continue with the function flow
         print(f"🗣️ Fallback - Would speak: {text}")
 
     duration = estimate_speech_duration(text)

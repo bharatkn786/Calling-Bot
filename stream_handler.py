@@ -1,4 +1,6 @@
 
+#stream handler chnage kiya h code for old code use backup of stream handler
+
 import json, base64, asyncio, websockets, random, logging
 from fastapi import WebSocket
 from config import DEEPGRAM_URL, DEEPGRAM_API_KEY, state_manager
@@ -52,24 +54,47 @@ async def twilio_stream_websocket(websocket: WebSocket):
             return  # abort if cannot connect
 
         # ----------------------------
-        # Silence timer helpers
+        # SIMPLE 5-second timer system with stuck detection
         # ----------------------------
         input_timer = None
         silence_timeout_count = 0
-        MAX_SILENCE_TIMEOUTS = 3
-        INITIAL_SILENCE_TIMEOUT = 5.0  # 5 seconds for initial silence (when no speech detected yet)
-        MID_SPEECH_SILENCE_TIMEOUT = 4.0  # 4 seconds silence during/after speech for natural pauses
-        MAX_CONTINUOUS_SILENCE = 15.0  # Maximum time to wait before ending call
-        speech_detected = False  # Flag to track if any speech has been detected in this turn
-        silence_prompt = "Are you still there? Do you want to ask anything?"
-        end_prompt = "No response received. Ending the call. Goodbye!"
+        voice_activity_timer = None  # Timer to detect stuck voice activity
+        
         def create_new_silence_timer():
-            """Helper function to create a new silence timer"""
+            """Create a simple 5-second timer"""
             nonlocal input_timer
             if input_timer and not input_timer.done():
                 input_timer.cancel()
-            print("🔄 Starting new silence timer")
+            print("🔄 Starting 5-second silence timer")
             input_timer = asyncio.create_task(start_input_timeout())
+
+        # async def handle_stuck_voice_activity():
+        #     """Handle cases where voice activity is detected but no transcript comes"""
+        #     try:
+        #         await asyncio.sleep(5.0)  # Wait 10 seconds for stuck voice activity
+                
+        #         # Check if call is still active and in waiting state
+        #         if not state_manager.is_call_active(call_sid):
+        #             return
+                
+        #         call_state = state_manager.get_call_state(call_sid)
+        #         if call_state.get("status") != "WAITING_INPUT":
+        #             return
+                
+        #         print("⚠️ Voice activity stuck for 10 seconds - processing current transcript")
+                
+        #         # Process whatever transcript we have accumulated
+        #         if current_transcript.strip():
+        #             print(f"⚠️ Processing stuck transcript: '{current_transcript}'")
+        #             await process_user_input()
+        #         else:
+        #             # No transcript - restart silence timer
+        #             print("⚠️ No transcript during stuck voice activity - restarting timer")
+        #             create_new_silence_timer()
+                    
+        #     except asyncio.CancelledError:
+        #         print("⚠️ Stuck voice activity timer cancelled")
+        #         pass
 
         async def send_twilio_speak_prompt(prompt, hangup=False):
             from tts import speak_and_wait  # local import to avoid circular dependency
@@ -79,9 +104,26 @@ async def twilio_stream_websocket(websocket: WebSocket):
                 # Unless hangup=True, in which case it will terminate the call
                 print(f"🔊 AI Speaking: '{prompt}' {'(and ending call)' if hangup else '(complete)'}")
 
+        async def start_fresh_input_session(reset_silence_counter=False):
+            """Start a simple fresh input session"""
+            nonlocal current_transcript, silence_timeout_count
+            
+            # Clear transcript from previous session
+            current_transcript = ""
+            
+            # Only reset silence counter for new calls or when explicitly requested
+            if reset_silence_counter:
+                silence_timeout_count = 0
+                print("🆕 Starting fresh input session - all data cleared")
+            else:
+                print("🆕 Starting fresh input session - transcript cleared, silence counter preserved")
+            
+            # Start simple 5-second timer
+            create_new_silence_timer()
+
         async def process_user_input():
-            nonlocal current_transcript
-            nonlocal input_timer, silence_timeout_count, speech_detected  # make sure timer can be restarted
+            """Simple input processing"""
+            nonlocal current_transcript, input_timer, silence_timeout_count
             if call_sid and state_manager.get_call_state(call_sid).get("status") == "WAITING_INPUT":
                 print(f"💬 Processing: '{current_transcript}'")
                 
@@ -92,8 +134,17 @@ async def twilio_stream_websocket(websocket: WebSocket):
                 
                 # Update state to PROCESSING before handling query
                 state_manager.update_call_state(call_sid, "PROCESSING")
-                await process_university_query(call_sid, processed_transcript)
-                # Transcript already reset above
+                try:
+                    await process_university_query(call_sid, processed_transcript)
+                except Exception as e:
+                    print(f"❌ Error in process_university_query: {e}")
+                    import traceback
+                    traceback.print_exc()
+                    # Send a fallback response instead of crashing
+                    try:
+                        await send_twilio_speak_prompt("I'm sorry, I'm having technical difficulties. Could you please repeat your question?")
+                    except Exception as tts_e:
+                        print(f"❌ Even fallback TTS failed: {tts_e}")
 
                 # After AI finishes, go back to waiting and restart silence detection
                 if state_manager.is_call_active(call_sid):
@@ -101,22 +152,16 @@ async def twilio_stream_websocket(websocket: WebSocket):
                     state_manager.set_input_start_time(call_sid, asyncio.get_event_loop().time())
                     print(f"🎤 READY FOR IMMEDIATE INPUT - You can speak now!")
 
-                    # Ensure transcript is clean for next question
-                    current_transcript = ""
-                    print(f"🧹 Transcript cleared for next question")
-
                     # Reset conversation counters
                     count = state_manager.get_conversation_count(call_sid)
                     print(f"🔢 User has asked {count} questions - unlimited conversation!")
                     
-                    # Always reset the silence counter when user provides input
+                    # Reset silence counter since user provided valid input
                     silence_timeout_count = 0
+                    print("🔄 Silence timeout counter reset - user provided input")
                     
-                    # Reset speech detection flag for the new turn - will use initial (longer) timeout
-                    speech_detected = False
-                    
-                    # Create a new timer task
-                    create_new_silence_timer()
+                    # Start completely fresh input session (clears all old ignored input)
+                    await start_fresh_input_session()
             else:
                 # If not in WAITING_INPUT state (e.g., in SPEAKING or PROCESSING state)
                 # Just clear the transcript without processing it
@@ -124,84 +169,45 @@ async def twilio_stream_websocket(websocket: WebSocket):
                 print(f"🧹 Transcript cleared without processing (call state not WAITING_INPUT)")
 
         async def start_input_timeout():
-            nonlocal silence_timeout_count, speech_detected, current_transcript
+            """Simple 5-second timeout with progressive increases"""
+            nonlocal silence_timeout_count, current_transcript
             try:
-                # Choose appropriate timeout - increasing timeout with each attempt
-                if speech_detected:
-                    # Base timeout for when speech has been detected
-                    timeout_duration = MID_SPEECH_SILENCE_TIMEOUT
-                    timeout_type = "after speech"
-                else:
-                    # For initial silence or after a prompt
-                    timeout_duration = INITIAL_SILENCE_TIMEOUT
-                    timeout_type = "initial"
+                # Progressive timeout: 5s, 7s, 9s (add 2 seconds each time)
+                timeout_duration = 5.0 + (silence_timeout_count * 2.0)
                 
-                # Increase timeout duration based on the number of attempts (except for the first attempt)
-                if silence_timeout_count > 0:
-                    # Add 2 seconds for each subsequent timeout
-                    timeout_duration += (silence_timeout_count * 2.0)
-                    print(f"⏰ Increasing timeout by {silence_timeout_count * 2.0}s due to {silence_timeout_count} previous attempt(s)")
-                
-                # Add safeguard for maximum total silence
-                time_since_start = asyncio.get_event_loop().time() - state_manager.get_input_start_time(call_sid)
-                if time_since_start >= MAX_CONTINUOUS_SILENCE:
-                    print(f"⚠️ Maximum silence duration ({MAX_CONTINUOUS_SILENCE}s) exceeded")
-                    silence_timeout_count = MAX_SILENCE_TIMEOUTS
-                    return
-                
-                print(f"⏰ Starting silence detection with {timeout_duration}s timeout ({timeout_type})")
-                await asyncio.sleep(min(timeout_duration, MAX_CONTINUOUS_SILENCE - time_since_start))
+                print(f"⏰ Starting silence detection: {timeout_duration}s (timeout {silence_timeout_count + 1}/3)")
+                await asyncio.sleep(timeout_duration)
                 
                 # Check if call is still active and in waiting state
                 if not state_manager.is_call_active(call_sid):
-                    print("⏰ Call no longer active, exiting timeout")
                     return
                 
                 call_state = state_manager.get_call_state(call_sid)
                 if call_state.get("status") != "WAITING_INPUT":
-                    print(f"⏰ Call not in WAITING_INPUT status ({call_state.get('status')}), exiting timeout")
                     return
                 
-                # Check if user has spoken
+                # If user has spoken, process the accumulated transcript
                 if current_transcript.strip():
-                    print(f"⏰ User input detected - processing: '{current_transcript}'")
+                    print(f"⏰ Processing query after {timeout_duration}s silence: '{current_transcript}'")
                     await process_user_input()
-                    # No need to reset silence_timeout_count here as it's done in process_user_input
+                    return
+                
+                # No input detected during timeout - handle silence timeout
+                silence_timeout_count += 1
+                print(f"⏰ Silence timeout {silence_timeout_count}/3 - no user input detected")
+                
+                if silence_timeout_count < 3:
+                    # Prompt user and restart with next timeout duration
+                    await send_twilio_speak_prompt("Are you still there? Do you want to ask anything?")
+                    # Timer will restart automatically after TTS completes
                 else:
-                    # No input detected - increment timeout counter
-                    silence_timeout_count += 1
-                    print(f"⏰ Timeout {silence_timeout_count}/{MAX_SILENCE_TIMEOUTS} - no input detected")
+                    # End call after 3 timeouts
+                    print("⏰ Maximum timeouts reached - ending call")
+                    await send_twilio_speak_prompt("No response received. Ending the call. Goodbye!", hangup=True)
+                    cleanup()
                     
-                    if silence_timeout_count < MAX_SILENCE_TIMEOUTS:
-                        # Still have attempts left - prompt user and restart timer
-                        print(f"⏰ Prompting user: '{silence_prompt}'")
-                        await send_twilio_speak_prompt(silence_prompt)
-                        
-                        # Now create a new timer only if we're in WAITING_INPUT state
-                        if state_manager.is_call_active(call_sid):
-                            call_state = state_manager.get_call_state(call_sid)
-                            if call_state.get("status") == "WAITING_INPUT":
-                                print(f"⏰ Restarting silence timer after prompt (timeout {silence_timeout_count}/{MAX_SILENCE_TIMEOUTS})")
-                                
-                                # Reset speech detection flag after system prompt
-                                # This ensures we use the longer initial timeout again
-                                speech_detected = False
-                                # Use the helper function to ensure consistent timer creation
-                                create_new_silence_timer()
-                            else:
-                                print(f"⏰ Call not in WAITING_INPUT status after prompt, not restarting timer")
-                        else:
-                            print(f"⏰ Call no longer active after prompt, not restarting timer")
-                    else:
-                        # Max timeouts reached - end the call
-                        print(f"⏰ Max timeouts ({MAX_SILENCE_TIMEOUTS}) reached - ending call")
-                        await send_twilio_speak_prompt(end_prompt, hangup=True)
-                        # The speak_and_wait function will handle cleanup when hangup=True
-                        # But let's also call cleanup() here to ensure all resources are released
-                        cleanup()
             except asyncio.CancelledError:
-                # Timer was cancelled because new input arrived
-                print("⏰ Timer cancelled - new input received")
+                print("⏰ Silence timer cancelled")
                 pass
 
         # ----------------------------
@@ -230,14 +236,8 @@ async def twilio_stream_websocket(websocket: WebSocket):
                             state_manager.set_input_start_time(call_sid, asyncio.get_event_loop().time())
                             print("🎤 Ready for user input")
 
-                            # Reset the silence counter at the start of the call
-                            silence_timeout_count = 0
-                            
-                            # Reset speech detection flag for a new call
-                            speech_detected = False
-                            
-                            # ✅ Start silence timer immediately (even if user never speaks)
-                            create_new_silence_timer()
+                            # Start fresh input session for new call
+                            await start_fresh_input_session(reset_silence_counter=True)
 
                     elif message["event"] == "media":
                         payload = base64.b64decode(message["media"]["payload"])
@@ -259,10 +259,10 @@ async def twilio_stream_websocket(websocket: WebSocket):
                     break
 
         # ----------------------------
-        # Process transcripts from Deepgram
+        # Process transcripts from Deepgram - SIMPLIFIED VERSION
         # ----------------------------
         async def process_deepgram_transcripts():
-            nonlocal deepgram_ws, input_timer, current_transcript
+            nonlocal deepgram_ws, input_timer, current_transcript, voice_activity_timer
             current_transcript = ""  # reset at start
 
             while not cleanup_done and state_manager.is_call_active(call_sid):
@@ -270,27 +270,62 @@ async def twilio_stream_websocket(websocket: WebSocket):
                     msg = await deepgram_ws.recv()
                     message = json.loads(msg)
 
-                    if message.get("is_final", False):
-                        transcript = (
-                            message.get("channel", {}).get("alternatives", [{}])[0].get("transcript", "").strip()
-                        )
+                    # Handle voice activity detection - simple with stuck protection
+                    if message.get("type") == "SpeechStarted":
+                        if state_manager.is_call_active(call_sid):
+                            state = state_manager.get_call_state(call_sid)
+                            if state.get("status") == "WAITING_INPUT":
+                                # Only log if this is the first voice activity (not repeated)
+                                if not voice_activity_timer or voice_activity_timer.done():
+                                    print("🎙️ Voice activity started")
+                                    # Cancel current timers when user starts speaking
+                                    if input_timer and not input_timer.done():
+                                        input_timer.cancel()
+                                        print("⏰ Timer cancelled - user started speaking")
+                                    
+                                    # Start stuck detection timer
+                                    voice_activity_timer = asyncio.create_task(handle_stuck_voice_activity())
+                                # Don't spam logs for repeated voice activity
+                            # Don't log anything for other states - just ignore completely
+                    
+                    # Handle transcripts - only process final results to avoid premature processing
+                    if "channel" in message and "alternatives" in message["channel"]:
+                        transcript = message["channel"]["alternatives"][0].get("transcript", "").strip()
+                        is_final = message.get("is_final", False)
+                        
                         if transcript and state_manager.is_call_active(call_sid):
                             state = state_manager.get_call_state(call_sid)
-                            # Only accept input in WAITING_INPUT state, ignore when AI is speaking
-                            if state.get("status") == "WAITING_INPUT":
-                                if transcript.strip():  # Only process non-empty transcripts
-                                    current_transcript = f"{current_transcript} {transcript}".strip()
-                                    print(f"📝 User said: '{transcript}' (Full: '{current_transcript}')")
-                                    
-                                    # Mark that speech has been detected for this turn
-                                    speech_detected = True
-                                    
-                                    # Reset timer when user speaks
-                                    create_new_silence_timer()
-                            elif state.get("status") == "SPEAKING":
-                                print(f"🔇 Ignoring transcript (status=SPEAKING) - transcript: '{transcript}'")
+                            
+                            # Only show interim results for feedback, don't process
+                            if not is_final:
+                                if state.get("status") == "WAITING_INPUT":
+                                    print(f"🎙️ Interim: '{transcript}'")
+                                elif state.get("status") == "SPEAKING":
+                                    print(f"🎙️ Interim (while AI speaking): '{transcript}' - IGNORED")
                             else:
-                                print(f"🔇 Ignoring transcript (status={state.get('status')}) - transcript: '{transcript}'")
+                                # Final result - only process when AI is NOT speaking
+                                if state.get("status") == "WAITING_INPUT":
+                                    # Accumulate the final transcript
+                                    current_transcript = f"{current_transcript} {transcript}".strip()
+                                    print(f"📝 Final transcript: '{transcript}' (Full: '{current_transcript}')")
+                                    
+                                    # Cancel stuck voice activity timer since we got actual transcript
+                                    if voice_activity_timer and not voice_activity_timer.done():
+                                        voice_activity_timer.cancel()
+                                    
+                                    # Reset 5-second timer since user just spoke
+                                    if input_timer and not input_timer.done():
+                                        input_timer.cancel()
+                                        print("⏰ Restarting 5-second timer - user spoke")
+                                    
+                                    # Start new 5-second timer
+                                    create_new_silence_timer()
+                                    
+                                elif state.get("status") == "SPEAKING":
+                                    # AI is speaking - completely ignore user input
+                                    print(f"� AI speaking - ignoring user input: '{transcript}'")
+                                else:
+                                    print(f"🔇 Ignoring transcript in state {state.get('status')}: '{transcript}'")
 
                 except (websockets.exceptions.ConnectionClosedError, 
                         websockets.exceptions.ConnectionClosedOK) as e:
@@ -326,7 +361,6 @@ async def twilio_stream_websocket(websocket: WebSocket):
                     if not deepgram_ws:
                         print("🚨 Failed to reconnect to Deepgram after error")
                         break
-
         # ----------------------------
         # Keep connection alive
         # ----------------------------
@@ -348,7 +382,7 @@ async def twilio_stream_websocket(websocket: WebSocket):
         # Cleanup
         # ----------------------------
         def cleanup():
-            nonlocal cleanup_done, input_timer, deepgram_ws
+            nonlocal cleanup_done, input_timer, deepgram_ws, voice_activity_timer
             if cleanup_done:
                 return
                 
@@ -357,6 +391,10 @@ async def twilio_stream_websocket(websocket: WebSocket):
             # Cancel the input timer if active
             if input_timer and not input_timer.done():
                 input_timer.cancel()
+                
+            # Cancel the voice activity timer if active
+            if voice_activity_timer and not voice_activity_timer.done():
+                voice_activity_timer.cancel()
                 
             # Close deepgram connection
             if deepgram_ws:

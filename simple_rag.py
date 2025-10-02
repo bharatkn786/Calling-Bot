@@ -174,10 +174,33 @@ def create_rag_system(nodes=None, rebuild=False):
         top_n=5
     )
     
-    # Configure response synthesizer with streaming support
+    # Configure response synthesizer with streaming support and custom prompt
+    from llama_index.core.prompts import PromptTemplate
+    
+    # Create a custom prompt template that forces the LLM to use provided context
+    custom_prompt_template = PromptTemplate(
+        """You are a helpful assistant for Chitkara University admissions. You have access to comprehensive university information.
+
+IMPORTANT INSTRUCTIONS:
+1. The context below contains REAL university information that you MUST use to answer questions
+2. NEVER say "information not available" or "context does not contain" if relevant information is present
+3. Look carefully through ALL context sections for relevant details
+4. If you see fees, eligibility, documents, or other information that answers the question, USE IT
+5. Be specific and provide exact details from the context
+6. Answer in a helpful, conversational tone as if you're an admissions counselor
+
+Context Information:
+{context_str}
+
+Question: {query_str}
+
+Based on the context above, provide a helpful and specific answer:"""
+    )
+    
     response_synthesizer = get_response_synthesizer(
         streaming=True,
-        response_mode="compact"
+        response_mode="tree_summarize",
+        text_qa_template=custom_prompt_template
     )
     
     # Build query engine using the RetrieverQueryEngine class directly
@@ -223,19 +246,12 @@ def query_rag_system(query_text, conversation_context="", streaming=True):
     
     print(f"🔍 Querying RAG system: {query_text}")
     
-    # Construct enhanced prompt with conversation context
+    # Use the original query - our custom system prompt will handle the instructions
+    enhanced_prompt = query_text
+    
+    # Add conversation context if available
     if conversation_context:
-        enhanced_prompt = f"""
-        Consider the following conversation history:
-        {conversation_context}
-        
-        Now please answer this question: {query_text}
-        
-        Keep your response focused on answering the question accurately and concisely based on the document content.
-        If the question refers to something mentioned in previous conversation, please take that into account.
-        """
-    else:
-        enhanced_prompt = query_text
+        enhanced_prompt = f"Previous conversation:\n{conversation_context}\n\nCurrent question: {query_text}"
     
     # Print debug information
     print(f"🔍 Enhanced query with conversation context: {len(conversation_context) > 0}")
@@ -256,6 +272,10 @@ def query_rag_system(query_text, conversation_context="", streaming=True):
         end_time = datetime.now()
         duration = (end_time - start_time).total_seconds()
         print(f"✓ Query completed in {duration:.2f} seconds")
+        
+        # Validate response
+        if not response or str(response).strip() == "":
+            return "I'm sorry, I couldn't generate a proper response. Could you please repeat your question?"
         
         # For streaming response, return the response object directly
         if streaming and hasattr(response, 'get_response'):
