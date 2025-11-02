@@ -1066,71 +1066,543 @@
 
 
 
+# import asyncio
+# from config import twilio_client
+# from state import estimate_speech_duration, cleanup_after_delay
+# from config import call_states, conversation_states, active_websockets
+
+# async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
+#     """Speak text via Twilio and manage state transitions"""
+#     print(f"🔊 AI Speaking to {call_sid}: {text}")
+
+#     if call_sid not in call_states:
+#         print(f"⚠️ Call {call_sid} no longer active, skipping speech")
+#         return
+
+#     call_states[call_sid] = {'status': 'SPEAKING'}
+
+#     try:
+#         call_info = twilio_client.calls(call_sid).fetch()
+#         if call_info.status not in ['in-progress', 'ringing']:
+#             print(f"⚠️ Call {call_sid} not in-progress (status: {call_info.status}), skipping TwiML update")
+#             if call_sid in call_states:
+#                 del call_states[call_sid]
+#             if call_sid in conversation_states:
+#                 del conversation_states[call_sid]
+#             return
+#     except Exception as e:
+#         print(f"❌ Failed to check call status: {e}")
+#         return
+
+#     try:
+#         # Check if the call has a detected language stored
+#         language_code = "en-US"  # Default language
+        
+#         if call_sid in conversation_states and 'detected_lang' in conversation_states[call_sid]:
+#             detected_lang = conversation_states[call_sid]['detected_lang']
+            
+#             # Map detected language codes to Twilio language codes - restricting to just English and Hindi
+#             lang_map = {
+#                 'en': 'en-US',
+#                 'hi': 'hi-IN',
+#                 # All other languages will be handled by the else clause below
+#             }
+            
+#             # Use only Hindi or English
+#             has_hindi = any(0x0900 <= ord(c) <= 0x097F for c in text)
+            
+#             if has_hindi:
+#                 language_code = "hi-IN"
+#                 print(f"🌍 Detected Hindi characters, using hi-IN language code")
+#             elif detected_lang == 'hi':
+#                 language_code = "hi-IN"
+#                 print(f"🌍 Using Hindi language code based on detected language")
+#             else:
+#                 # Default to English for everything else
+#                 language_code = "en-US"
+#                 print(f"🌍 Using English language code for detected language {detected_lang}")
+#         else:
+#             # No language stored, check for Hindi characters or default to English
+#             has_hindi = any(0x0900 <= ord(c) <= 0x097F for c in text)
+#             if has_hindi:
+#                 language_code = "hi-IN"
+#                 print(f"🌍 Detected Hindi characters, using hi-IN language code")
+#             else:
+#                 # Default to English
+#                 language_code = "en-US"
+#                 print(f"🌍 No language detected, using default English")
+        
+#         # Use Google voice for Hindi, alice for other languages
+#         if language_code == "hi-IN":
+#             # Use a specific Google Hindi Chirp3 HD voice
+#             call = twilio_client.calls(call_sid).update(
+#                 twiml=f"""<?xml version="1.0" encoding="UTF-8"?>
+# <Response>
+#   <Say language="{language_code}" voice="Google.hi-IN-Chirp3-HD-Aoede">{text}</Say>
+#   <Pause length="3600"/>
+# </Response>"""
+#             )
+#         else:
+#             # Use standard voice for other languages
+#             call = twilio_client.calls(call_sid).update(
+#                 twiml=f"""<?xml version="1.0" encoding="UTF-8"?>
+# <Response>
+#   <Say voice="alice" language="{language_code}">{text}</Say>
+#   <Pause length="3600"/>
+# </Response>"""
+#             )
+#         print(f"🗣️ Speaking via TwiML using {language_code}: {text}")
+#     except Exception as e:
+#         print(f"❌ TwiML update failed: {e}")
+#         if "not in-progress" in str(e) or "Cannot redirect" in str(e):
+#             print(f"🧹 Call {call_sid} ended, cleaning up state")
+#             if call_sid in call_states:
+#                 del call_states[call_sid]
+#             if call_sid in conversation_states:
+#                 del conversation_states[call_sid]
+#             return
+#         print(f"🗣️ Fallback - Would speak: {text}")
+
+#     duration = estimate_speech_duration(text)
+#     print(f"⏱️ Estimated speech duration: {duration:.1f} seconds")
+#     await asyncio.sleep(duration)
+
+#     if hangup:
+#         print(f"👋 Call ending: {text}")
+#         try:
+#             twilio_client.calls(call_sid).update(status='completed')
+#         except Exception as e:
+#             print(f"❌ Failed to end call: {e}")
+#         if call_sid in call_states:
+#             del call_states[call_sid]
+#         if call_sid in conversation_states:
+#             del conversation_states[call_sid]
+#         if call_sid in active_websockets:
+#             del active_websockets[call_sid]
+#         asyncio.create_task(cleanup_after_delay())
+#         return
+
+#     if call_sid not in call_states:
+#         print(f"⚠️ Call {call_sid} ended during speech")
+#         return
+
+#     call_states[call_sid] = {'status': 'WAITING_INPUT', 'input_start_time': asyncio.get_event_loop().time()}
+#     print(f"🎤 Now WAITING_INPUT for call {call_sid}")
+
+
+
+# 12/10/25
+
+
+# # //according to new state managemnet
+# import asyncio
+# import traceback
+# from config import twilio_client, state_manager, call_states, conversation_states, active_websockets
+# from state import estimate_speech_duration, cleanup_after_delay
+
+# from_number = "+19804487778"  # Must be string with +
+# to_number = "+919996420826"   # Must be string with +
+
+# async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
+#     """Speak text via Twilio and manage state transitions"""
+#     print(f"🔊 AI Speaking to {call_sid}: {text}")
+
+#     # Check if call is active using state manager
+#     if not state_manager.is_call_active(call_sid):
+#         print(f"⚠️ Call {call_sid} no longer active, skipping speech")
+#         return
+
+#     # Update call state to SPEAKING
+#     state_manager.update_call_state(call_sid, 'SPEAKING')
+
+#     # Verify with Twilio that call is still active
+#     if not state_manager.verify_call_with_twilio(call_sid):
+#         print(f"⚠️ Call {call_sid} not in-progress according to Twilio, skipping TwiML update")
+#         return
+
+#     try:
+#         # Validate text input
+#         if not text or text.strip() == "":
+#             print(f"⚠️ Empty text provided for TTS, skipping")
+#             return
+        
+#         # Clean and escape text for TwiML
+#         def clean_text_for_twiml(text):
+#             """Clean text to remove invalid characters for TwiML Say element"""
+#             import re
+#             import html
+            
+#             # Remove markdown formatting
+#             text = re.sub(r'\*+', '', text)  # Remove asterisks
+#             text = re.sub(r'#+', '', text)   # Remove hashtags
+#             text = re.sub(r'`+', '', text)   # Remove backticks
+#             text = re.sub(r'_+', '', text)   # Remove underscores
+#             text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)  # Remove markdown links
+            
+#             # # Clean up multiple spaces and line breaks
+#             # text = re.sub(r'\s+', ' ', text)  # Multiple spaces to single space
+#             # text = re.sub(r'\n+', ' ', text)  # Line breaks to spaces
+            
+#             # Remove special characters that cause TwiML issues
+#             text = re.sub(r'[<>&"\']', '', text)  # Remove XML special chars
+            
+#             # Escape HTML entities properly
+#             text = html.escape(text, quote=False)
+            
+#             return text.strip()
+        
+#         # Clean the text before sending to Twilio
+#         original_text = text
+#         cleaned_text = clean_text_for_twiml(text)
+        
+#         print(f"🔧 Original text: {original_text[:100]}...")
+#         print(f"🔧 Escaped text: {cleaned_text[:100]}...")
+            
+#         # Check if the call has a detected language stored
+#         language_code = "en-US"  # Default language
+        
+#         # Get detected language from state manager
+#         detected_lang = state_manager.get_language(call_sid)
+        
+#         # Map detected language codes to Twilio language codes - restricting to just English and Hindi
+#         lang_map = {
+#             'en': 'en-US',
+#             'hi': 'hi-IN',
+#             # All other languages will be handled by the else clause below
+#         }
+        
+#         # Use only Hindi or English
+#         has_hindi = any(0x0900 <= ord(c) <= 0x097F for c in text)
+        
+#         if has_hindi:
+#             language_code = "hi-IN"
+#             print(f"🌍 Detected Hindi characters, using hi-IN language code")
+#         elif detected_lang == 'hi':
+#             language_code = "hi-IN"
+#             print(f"🌍 Using Hindi language code based on detected language")
+#         else:
+#             # Default to English for everything else
+#             language_code = "en-US"
+#             print(f"🌍 Using English language code for detected language {detected_lang}")
+        
+#         # Use Google voice for Hindi, alice for other languages
+#         if language_code == "hi-IN":
+#             # Use a specific Google Hindi Chirp3 HD voice
+#             call = twilio_client.calls(call_sid).update(
+#                 twiml=f"""<?xml version="1.0" encoding="UTF-8"?>
+# <Response>
+#   <Say language="{language_code}" voice="Google.hi-IN-Chirp3-HD-Aoede">{cleaned_text}</Say>
+#   <Pause length="3600"/>
+# </Response>"""
+#             )
+#         else:
+#             # Use standard voice for other languages
+#             call = twilio_client.calls(call_sid).update(
+#                 twiml=f"""<?xml version="1.0" encoding="UTF-8"?>
+# <Response>
+#   <Say voice="alice" language="{language_code}">{cleaned_text}</Say>
+#   <Pause length="3600"/>
+# </Response>"""
+#             )
+#         print(f"🗣️ Speaking via TwiML using {language_code}: {text}")
+#     except Exception as e:
+#         print(f"❌ TwiML update failed: {e}")
+#         error_str = str(e).lower()
+#         if any(error_type in error_str for error_type in ["not in-progress", "cannot redirect", "completed", "canceled", "failed"]):
+#             print(f"🧹 Call {call_sid} ended/failed, cleaning up state")
+#             # Use state manager to clean up
+#             state_manager.end_call(call_sid)
+#             return
+#         else:
+#             print(f"🗣️ Unexpected TTS error, continuing: {e}")
+#             # Don't return here - continue with the function flow
+#         print(f"🗣️ Fallback - Would speak: {text}")
+
+#     duration = estimate_speech_duration(text)
+#     print(f"⏱️ Estimated speech duration: {duration:.1f} seconds")
+#     await asyncio.sleep(duration)
+
+#     if hangup:
+#         print(f"👋 Call ending: {text}")
+#         try:
+#             twilio_client.calls(call_sid).update(status='completed')
+#         except Exception as e:
+#             print(f"❌ Failed to end call: {e}")
+            
+#         # Clean up using state manager
+#         state_manager.end_call(call_sid)
+#         return
+
+#     # Check if call is still active
+#     if not state_manager.is_call_active(call_sid):
+#         print(f"⚠️ Call {call_sid} ended during speech")
+#         return
+
+#     # Update state to WAITING_INPUT
+#     state_manager.update_call_state(call_sid, 'WAITING_INPUT', 
+#                                    input_start_time=asyncio.get_event_loop().time())
+#     print(f"🎤 Now WAITING_INPUT for call {call_sid}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# # working fine before new streaming tts
+# import asyncio
+# import traceback
+# from config import twilio_client, state_manager, call_states, conversation_states, active_websockets
+# from state import estimate_speech_duration, cleanup_after_delay
+
+# from_number = "+19804487778"  # Must be string with +
+# to_number = "+919996420826"   # Must be string with +
+
+# async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
+#     """Speak text via Twilio and manage state transitions"""
+#     print(f"🔊 AI Speaking to {call_sid}: {text}")
+
+#     # Check if call is active using state manager
+#     if not state_manager.is_call_active(call_sid):
+#         print(f"⚠️ Call {call_sid} no longer active, skipping speech")
+#         return
+
+#     # Update call state to SPEAKING
+#     state_manager.update_call_state(call_sid, 'SPEAKING')   #yha update krdi state
+
+#     # Verify with Twilio that call is still active
+#     if not state_manager.verify_call_with_twilio(call_sid):
+#         print(f"⚠️ Call {call_sid} not in-progress according to Twilio, skipping TwiML update")
+#         return
+
+#     try:
+#         # Validate text input
+#         if not text or text.strip() == "":
+#             print(f"⚠️ Empty text provided for TTS, skipping")
+#             return
+        
+#         # Clean and escape text for TwiML
+#         def clean_text_for_twiml(text):
+#             """Clean text to remove invalid characters for TwiML Say element"""
+#             import re
+#             import html
+            
+#             # Remove markdown formatting
+#             text = re.sub(r'\*+', '', text)  # Remove asterisks
+#             text = re.sub(r'#+', '', text)   # Remove hashtags
+#             text = re.sub(r'`+', '', text)   # Remove backticks
+#             text = re.sub(r'_+', '', text)   # Remove underscores
+#             text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)  # Remove markdown links
+            
+#             # # Clean up multiple spaces and line breaks
+#             # text = re.sub(r'\s+', ' ', text)  # Multiple spaces to single space
+#             # text = re.sub(r'\n+', ' ', text)  # Line breaks to spaces
+            
+#             # Remove special characters that cause TwiML issues
+#             text = re.sub(r'[<>&"\']', '', text)  # Remove XML special chars
+            
+#             # Escape HTML entities properly
+#             text = html.escape(text, quote=False)
+            
+#             return text.strip()
+        
+#         # Clean the text before sending to Twilio
+#         original_text = text
+#         cleaned_text = clean_text_for_twiml(text)
+        
+#         print(f"🔧 Original text: {original_text[:100]}...")
+#         print(f"🔧 Escaped text: {cleaned_text[:100]}...")
+            
+#         # Check if the call has a detected language stored
+#         language_code = "en-US"  # Default language
+        
+#         # Get detected language from state manager
+#         detected_lang = state_manager.get_language(call_sid)
+        
+#         # Map detected language codes to Twilio language codes - restricting to just English and Hindi
+#         lang_map = {
+#             'en': 'en-US',
+#             'hi': 'hi-IN',
+#             # All other languages will be handled by the else clause below
+#         }
+        
+#         # Use only Hindi or English
+#         has_hindi = any(0x0900 <= ord(c) <= 0x097F for c in text)
+        
+#         if has_hindi:
+#             language_code = "hi-IN"
+#             print(f"🌍 Detected Hindi characters, using hi-IN language code")
+#         elif detected_lang == 'hi':
+#             language_code = "hi-IN"
+#             print(f"🌍 Using Hindi language code based on detected language")
+#         else:
+#             # Default to English for everything else
+#             language_code = "en-US"
+#             print(f"🌍 Using English language code for detected language {detected_lang}")
+        
+#         # Use Google voice for Hindi, alice for other languages
+#         if language_code == "hi-IN":
+#             # Use a specific Google Hindi Chirp3 HD voice
+#             call = twilio_client.calls(call_sid).update(
+#                 twiml=f"""<?xml version="1.0" encoding="UTF-8"?>
+# <Response>
+#   <Say language="{language_code}" voice="Google.hi-IN-Chirp3-HD-Aoede">{cleaned_text}</Say>
+#   <Pause length="3600"/>
+# </Response>"""
+#             )
+#         else:
+#             # Use standard voice for other languages
+#             call = twilio_client.calls(call_sid).update(
+#                 twiml=f"""<?xml version="1.0" encoding="UTF-8"?>
+# <Response>
+#   <Say voice="alice" language="{language_code}">{cleaned_text}</Say>
+#   <Pause length="3600"/>
+# </Response>"""
+#             )
+#         print(f"🗣️ Speaking via TwiML using {language_code}: {text}")
+#     except Exception as e:
+#         print(f"❌ TwiML update failed: {e}")
+#         error_str = str(e).lower()
+#         if any(error_type in error_str for error_type in ["not in-progress", "cannot redirect", "completed", "canceled", "failed"]):
+#             print(f"🧹 Call {call_sid} ended/failed, cleaning up state")
+#             # Use state manager to clean up
+#             state_manager.end_call(call_sid)
+#             return
+#         else:
+#             print(f"🗣️ Unexpected TTS error, continuing: {e}")
+#             # Don't return here - continue with the function flow
+#         print(f"🗣️ Fallback - Would speak: {text}")
+
+#     duration = estimate_speech_duration(text)
+#     print(f"⏱️ Estimated speech duration: {duration:.1f} seconds")
+#     await asyncio.sleep(duration)
+
+#     if hangup:
+#         print(f"👋 Call ending: {text}")
+#         try:
+#             twilio_client.calls(call_sid).update(status='completed')
+#         except Exception as e:
+#             print(f"❌ Failed to end call: {e}")
+            
+#         # Clean up using state manager
+#         state_manager.end_call(call_sid)
+#         return
+
+#     # Check if call is still active
+#     if not state_manager.is_call_active(call_sid):
+#         print(f"⚠️ Call {call_sid} ended during speech")
+#         return
+
+#     # Update state to WAITING_INPUT
+#     state_manager.update_call_state(call_sid, 'WAITING_INPUT', 
+#                                    input_start_time=asyncio.get_event_loop().time())
+#     print(f"🎤 Now WAITING_INPUT for call {call_sid}")
+
+
+
+
+# 12/10/25
+
+
+# working fine before new streaming tts
 import asyncio
-from config import twilio_client
+import traceback
+from config import twilio_client, state_manager, call_states, conversation_states, active_websockets
 from state import estimate_speech_duration, cleanup_after_delay
-from config import call_states, conversation_states, active_websockets
+
+from_number = "+19804487778"  # Must be string with +
+to_number = "+919996420826"   # Must be string with +
 
 async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
     """Speak text via Twilio and manage state transitions"""
     print(f"🔊 AI Speaking to {call_sid}: {text}")
 
-    if call_sid not in call_states:
+    # Check if call is active using state manager
+    if not state_manager.is_call_active(call_sid):
         print(f"⚠️ Call {call_sid} no longer active, skipping speech")
         return
 
-    call_states[call_sid] = {'status': 'SPEAKING'}
+    # Update call state to SPEAKING
+    state_manager.update_call_state(call_sid, 'SPEAKING')   #yha update krdi state
 
-    try:
-        call_info = twilio_client.calls(call_sid).fetch()
-        if call_info.status not in ['in-progress', 'ringing']:
-            print(f"⚠️ Call {call_sid} not in-progress (status: {call_info.status}), skipping TwiML update")
-            if call_sid in call_states:
-                del call_states[call_sid]
-            if call_sid in conversation_states:
-                del conversation_states[call_sid]
-            return
-    except Exception as e:
-        print(f"❌ Failed to check call status: {e}")
+    # Verify with Twilio that call is still active
+    if not state_manager.verify_call_with_twilio(call_sid):
+        print(f"⚠️ Call {call_sid} not in-progress according to Twilio, skipping TwiML update")
         return
 
     try:
+        # Validate text input
+        if not text or text.strip() == "":
+            print(f"⚠️ Empty text provided for TTS, skipping")
+            return
+        
+        # Clean and escape text for TwiML
+        def clean_text_for_twiml(text):
+            """Clean text to remove invalid characters for TwiML Say element"""
+            import re
+            import html
+            
+            # Remove markdown formatting
+            text = re.sub(r'\*+', '', text)  # Remove asterisks
+            text = re.sub(r'#+', '', text)   # Remove hashtags
+            text = re.sub(r'`+', '', text)   # Remove backticks
+            text = re.sub(r'_+', '', text)   # Remove underscores
+            text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)  # Remove markdown links
+            
+            # # Clean up multiple spaces and line breaks
+            # text = re.sub(r'\s+', ' ', text)  # Multiple spaces to single space
+            # text = re.sub(r'\n+', ' ', text)  # Line breaks to spaces
+            
+            # Remove special characters that cause TwiML issues
+            text = re.sub(r'[<>&"\']', '', text)  # Remove XML special chars
+            
+            # Escape HTML entities properly
+            text = html.escape(text, quote=False)
+            
+            return text.strip()
+        
+        # Clean the text before sending to Twilio
+        original_text = text
+        cleaned_text = clean_text_for_twiml(text)
+        
+        print(f"🔧 Original text: {original_text[:100]}...")
+        print(f"🔧 Escaped text: {cleaned_text[:100]}...")
+            
         # Check if the call has a detected language stored
         language_code = "en-US"  # Default language
         
-        if call_sid in conversation_states and 'detected_lang' in conversation_states[call_sid]:
-            detected_lang = conversation_states[call_sid]['detected_lang']
-            
-            # Map detected language codes to Twilio language codes - restricting to just English and Hindi
-            lang_map = {
-                'en': 'en-US',
-                'hi': 'hi-IN',
-                # All other languages will be handled by the else clause below
-            }
-            
-            # Use only Hindi or English
-            has_hindi = any(0x0900 <= ord(c) <= 0x097F for c in text)
-            
-            if has_hindi:
-                language_code = "hi-IN"
-                print(f"🌍 Detected Hindi characters, using hi-IN language code")
-            elif detected_lang == 'hi':
-                language_code = "hi-IN"
-                print(f"🌍 Using Hindi language code based on detected language")
-            else:
-                # Default to English for everything else
-                language_code = "en-US"
-                print(f"🌍 Using English language code for detected language {detected_lang}")
+        # Get detected language from state manager
+        detected_lang = state_manager.get_language(call_sid)
+        
+        # Map detected language codes to Twilio language codes - restricting to just English and Hindi
+        lang_map = {
+            'en': 'en-US',
+            'hi': 'hi-IN',
+            # All other languages will be handled by the else clause below
+        }
+        
+        # Use only Hindi or English
+        has_hindi = any(0x0900 <= ord(c) <= 0x097F for c in text)
+        
+        if has_hindi:
+            language_code = "hi-IN"
+            print(f"🌍 Detected Hindi characters, using hi-IN language code")
+        elif detected_lang == 'hi':
+            language_code = "hi-IN"
+            print(f"🌍 Using Hindi language code based on detected language")
         else:
-            # No language stored, check for Hindi characters or default to English
-            has_hindi = any(0x0900 <= ord(c) <= 0x097F for c in text)
-            if has_hindi:
-                language_code = "hi-IN"
-                print(f"🌍 Detected Hindi characters, using hi-IN language code")
-            else:
-                # Default to English
-                language_code = "en-US"
-                print(f"🌍 No language detected, using default English")
+            # Default to English for everything else
+            language_code = "en-US"
+            print(f"🌍 Using English language code for detected language {detected_lang}")
         
         # Use Google voice for Hindi, alice for other languages
         if language_code == "hi-IN":
@@ -1138,7 +1610,7 @@ async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
             call = twilio_client.calls(call_sid).update(
                 twiml=f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say language="{language_code}" voice="Google.hi-IN-Chirp3-HD-Aoede">{text}</Say>
+  <Say language="{language_code}" voice="Google.hi-IN-Chirp3-HD-Aoede">{cleaned_text}</Say>
   <Pause length="3600"/>
 </Response>"""
             )
@@ -1147,20 +1619,22 @@ async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
             call = twilio_client.calls(call_sid).update(
                 twiml=f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="alice" language="{language_code}">{text}</Say>
+  <Say voice="alice" language="{language_code}">{cleaned_text}</Say>
   <Pause length="3600"/>
 </Response>"""
             )
         print(f"🗣️ Speaking via TwiML using {language_code}: {text}")
     except Exception as e:
         print(f"❌ TwiML update failed: {e}")
-        if "not in-progress" in str(e) or "Cannot redirect" in str(e):
-            print(f"🧹 Call {call_sid} ended, cleaning up state")
-            if call_sid in call_states:
-                del call_states[call_sid]
-            if call_sid in conversation_states:
-                del conversation_states[call_sid]
+        error_str = str(e).lower()
+        if any(error_type in error_str for error_type in ["not in-progress", "cannot redirect", "completed", "canceled", "failed"]):
+            print(f"🧹 Call {call_sid} ended/failed, cleaning up state")
+            # Use state manager to clean up
+            state_manager.end_call(call_sid)
             return
+        else:
+            print(f"🗣️ Unexpected TTS error, continuing: {e}")
+            # Don't return here - continue with the function flow
         print(f"🗣️ Fallback - Would speak: {text}")
 
     duration = estimate_speech_duration(text)
@@ -1173,18 +1647,17 @@ async def speak_and_wait(call_sid: str, text: str, hangup: bool = False):
             twilio_client.calls(call_sid).update(status='completed')
         except Exception as e:
             print(f"❌ Failed to end call: {e}")
-        if call_sid in call_states:
-            del call_states[call_sid]
-        if call_sid in conversation_states:
-            del conversation_states[call_sid]
-        if call_sid in active_websockets:
-            del active_websockets[call_sid]
-        asyncio.create_task(cleanup_after_delay())
+            
+        # Clean up using state manager
+        state_manager.end_call(call_sid)
         return
 
-    if call_sid not in call_states:
+    # Check if call is still active
+    if not state_manager.is_call_active(call_sid):
         print(f"⚠️ Call {call_sid} ended during speech")
         return
 
-    call_states[call_sid] = {'status': 'WAITING_INPUT', 'input_start_time': asyncio.get_event_loop().time()}
+    # Update state to WAITING_INPUT
+    state_manager.update_call_state(call_sid, 'WAITING_INPUT', 
+                                   input_start_time=asyncio.get_event_loop().time())
     print(f"🎤 Now WAITING_INPUT for call {call_sid}")

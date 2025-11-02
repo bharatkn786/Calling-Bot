@@ -1,153 +1,41 @@
+University Overview & Contact Information
+
+Chitkara University is a government-recognized private university established under The Chitkara University Act by the Punjab State Legislature. It is authorized to award degrees under Sections 2(f) and 22(1) of the UGC Act, 1956, and is recognized among North India’s leading private universities for its industry-integrated programs and global academic collaborations. The university’s vision is to achieve global recognition in promoting academic excellence through interdisciplinary research and innovation. Its mission is to align educational practices with international standards, nurture entrepreneurship and research partnerships globally, and instill strong ethical and professional values among students. Chitkara University operates two main campuses — one in Punjab, located on the Chandigarh–Patiala National Highway, and another in Himachal Pradesh, situated along the Pinjore–Barotiwala National Highway. For admissions and inquiries, the contact helplines are Chandigarh (95011 05714, 95011 05715), Delhi/NCR (95993 68734), and WhatsApp (98590 00000). The university also offers a missed-call service at 1800 267 1999 and can be contacted via email at admissions@chitkara.edu.in
 
 
-### **University Overview & Contact Information**
 
-Chitkara University is a government-recognized private university established under "The Chitkara University Act" by the Punjab State Legislature. It holds the right to confer degrees as per Sections 2(f) and 22(1) of the UGC Act, 1956, and is renowned as a leading private university in North India.
+General Admission Information
 
-* **Vision**: To be a globally recognized organization promoting academic excellence through interdisciplinary applied research and to expand realms of knowledge through innovation.
-* **Mission**: To align academic processes with global standards, promote research and entrepreneurship with global partners, and instill high moral, ethical, and professional values in students.
+Admission to all undergraduate programs requires successful completion of Class XII from a recognized board with the specified minimum percentage, depending on the course. Engineering admissions are based on JEE Mains 2025 (January or April sessions), and candidates must have been born on or after October 1, 2003. All B.E. students must possess a personal laptop. Applicants are required to submit their Class X and XII mark sheets, migration certificate, character certificate, Aadhaar card, medical fitness certificate, and, where applicable, the entrance exam rank card. The first-year fee includes a one-time ₹20,000 charge covering Educational Technology Services (ETS) and Career Advancement Services (CAS). Fees are subject to revision by the university. Students must maintain a minimum of 75% attendance to appear for final examinations. Seat reservations are provided as follows: Punjab campus reserves 15% of seats for Punjab domicile students, while Himachal Pradesh campus reserves 25% for HP domicile students. Reservations for SC/ST/OBC and other categories follow the respective state government policies.
 
-#### **Campuses**
-* **Punjab Campus**: Located on the Chandigarh-Patiala National Highway, Punjab.
-* **Himachal Pradesh Campus**: Situated on the Pinjore-Barotiwala National Highway, Himachal Pradesh.
+Engineering and Technology Programs (Punjab Campus)
 
-#### **Admission Helplines**
-* **Chandigarh**: 95011 05714, 95011 05715
-* **Delhi/NCR**: 95993 68734
-* **WhatsApp**: 98590 00000
-* **Email**: admissions@chitkara.edu.in
-* **Missed Call Service**: 1800 267 1999
+The Bachelor of Engineering (Computer Science Engineering – CSE) is a four-year degree program with a fee structure of ₹1,50,000 per semester during the first two years and ₹1,65,000 per semester in the final two years. The B.E. in CSE with a specialization in Artificial Intelligence and Machine Learning carries a fee of ₹1,75,000 per semester for the first two years and ₹1,92,500 per semester thereafter. The B.E. in CSE with Artificial Intelligence and Future Technologies specialization costs ₹2,25,000 per semester for the first two years and ₹2,47,500 per semester for the remaining years. The B.E. programs in Electronics and Communication, Mechatronics, Mechanical, and Electrical Engineering have a fee of ₹1,20,000 per semester for the first year and ₹1,00,000 per semester from the second year onward. The B.E. in Automobile Engineering, offered in collaboration with ARAI, follows the same fee structure. The B.E. in Civil Engineering with specialization in AI & ML also follows the same pattern of ₹1,20,000 and ₹1,00,000 per semester respectively. Students opting for Mechanical or Electrical Engineering with a minor in Computer Science are charged ₹1,30,000 per semester during the first year and ₹1,10,000 per semester from the second year onward.
 
----
+Engineering and Technology Programs (Himachal Pradesh Campus)
 
-### **General Admission Policies & Important Notes**
+The Himachal Pradesh campus offers a Bachelor of Engineering in Computer Science (B.E. CSE) as a four-year program. The eligibility criterion is Class XII with a minimum of 60% aggregate marks or 60% in Physics, Chemistry, and Mathematics, along with a valid JEE Mains 2025 score. The fee for this program is ₹90,000 per semester across all eight semesters.
 
-* **Engineering Admissions**: Admission to B.E. programs requires a valid score from **JEE MAINS 2025** (either January or April session). Candidates must have been born on or after **October 01, 2003**. A laptop is mandatory for all B.E. students.
-* **Required Documents**: All applicants need Class X and XII mark sheets, migration certificate, character certificate, medical fitness certificate, Aadhaar card, and the relevant entrance exam rank card (e.g., JEE, NATA).
-* **Fee Structure Note**: The fees for the first two semesters include a one-time charge of ₹20,000 for **Educational Technology Services (ETS)** and **Career Advancement Services (CAS)**. All fees are subject to revision by the university.
-* **Attendance**: A minimum of 75% attendance is mandatory to be eligible for university examinations.
-* **Seat Reservations**:
-    * **Punjab Campus**: 15% of seats are reserved for students with a Punjab domicile.
-    * **Himachal Pradesh Campus**: 25% of seats are reserved for students with an HP domicile.
-    * Reservations for SC/ST/OBC and other categories are as per respective state government policies.
+Computer Applications Programs
 
----
+The Bachelor of Computer Applications (BCA) with specialization in Artificial Intelligence and Machine Learning is a three-year undergraduate course. Eligibility requires completion of Class XII in any stream with at least 50% marks followed by an interview. The fee for the program is ₹1,00,000 per semester across six semesters. The general BCA program also requires 10+2 with 50% marks in any stream and an interview, with a semester fee of ₹65,000. The Master of Computer Applications (MCA) program is exclusively open to Chitkara University BCA graduates and spans two years, with a fee of ₹95,000 per semester.
 
-### **Detailed Academic Programs & Fee Structure for 2025**
+Business and Management Programs
 
-#### **Engineering and Technology Programs (Punjab Campus)**
-*Eligibility for all B.E. programs: Class XII with 60% marks (or 60% in PCM) + JEE MAINS 2025.*
+The Bachelor of Business Administration (BBA) is offered in multiple specializations including Professional, Retail, Logistics, FinTech & AI, Data Science & AI, Digital Transformation, and Aviation Management. Each program runs for three years, with an optional fourth-year Honours extension. The eligibility requirement is 10+2 in any stream with a minimum of 50% marks, followed by an interview. The semester fee is ₹70,000 for the first year and ₹77,000 per semester thereafter, including Honours semesters. The Bachelor of Commerce (B.Com) program, offered in General and ACCA-integrated variants, follows the same eligibility criteria and fee structure. The Bachelor of Arts in Economics with Data Science is a three-year program (extendable to four years for Honours) with the same eligibility and a fee of ₹70,000 per semester. The Integrated MBA (IPM) program is a five-year dual-degree course with eligibility of 10+2 (any stream) and an interview, carrying a fee of ₹1,50,000 per semester. The BBA Honours in Liberal Education is a four-year undergraduate program with similar eligibility and a fee of ₹1,50,000 per semester for all eight semesters.
 
-* **Bachelor of Engineering in Computer Science (BE-CSE)** (4 Years)
-    * **Fees**: ₹1,50,000 per semester (Sem 1-4); ₹1,65,000 per semester (Sem 5-8).
-* **Bachelor of Engineering in CSE (AI & ML Specialization)** (4 Years)
-    * **Fees**: ₹1,75,000 per semester (Sem 1-4); ₹1,92,500 per semester (Sem 5-8).
-* **Bachelor of Engineering in CSE (AI & Future Tech)** (4 Years)
-    * **Fees**: ₹2,25,000 per semester (Sem 1-4); ₹2,47,500 per semester (Sem 5-8).
-* **Bachelor of Engineering (Electronics & Comm. / Mechatronics / Mechanical / Electrical)** (4 Years)
-    * **Fees**: ₹1,20,000 per semester (Sem 1-2); ₹1,00,000 per semester (Sem 3-8).
-* **Bachelor of Engineering in Automobile (with ARAI)** (4 Years)
-    * **Fees**: ₹1,20,000 per semester (Sem 1-2); ₹1,00,000 per semester (Sem 3-8).
-* **Bachelor of Engineering in Civil (AI & ML Specialization)** (4 Years)
-    * **Fees**: ₹1,20,000 per semester (Sem 1-2); ₹1,00,000 per semester (Sem 3-8).
-* **Bachelor of Engineering in Mechanical or Electrical (Minor in CSE)** (4 Years)
-    * **Fees**: ₹1,30,000 per semester (Sem 1-2); ₹1,10,000 per semester (Sem 3-8).
+Global Partnership Programs
 
-#### **Engineering Programs (Himachal Pradesh Campus)**
-*Eligibility for B.E. program: Class XII with 60% marks (or 60% in PCM) + JEE MAINS 2025.*
+Chitkara University offers several programs in collaboration with global institutions. The B.E. in Computer Science with Arizona State University is a four-year program with a fee of ₹2,75,000 per semester during the first two years. Students may either continue at Chitkara for ₹1,65,000 per semester in later semesters or transfer to ASU. The BBA in Business Data Analytics or AI in Business, also offered in partnership with ASU, has a fee of ₹2,50,000 per semester for the first two years and ₹77,000 thereafter if continued at Chitkara. The B.E. in Software Engineering or AI & ML with Deakin University carries a fee of ₹1,80,000 per semester for the first two years and ₹1,65,000 thereafter. The B.Com (Hons) with the University of Windsor has a fee of ₹1,80,000 per semester for the first two years and ₹75,000 for the following years. The BBA and B.Sc. programs with George Brown College and Trent University follow the same pattern with ₹1,80,000 per semester for the first two years and ₹75,000 thereafter for continuing students.
 
-* **Bachelor of Engineering in Computer Science (BE-CSE)** (4 Years)
-    * **Fees**: ₹90,000 per semester for all 8 semesters.
+Health Sciences, Pharmacy & Professional Programs
 
-#### **Computer Applications Programs**
+The Bachelor of Science in Nursing (Basic) is a four-year degree program with fees of ₹80,000 per semester at the Punjab campus and ₹65,000 at the Himachal campus. The Bachelor of Pharmacy (B.Pharm) is a four-year course with fees of ₹1,00,000 per semester at Punjab and ₹70,000 per semester at Himachal. The Doctor of Pharmacy (Pharm.D) program spans six years, with fees of ₹1,20,000 per semester during the first year and ₹1,32,000 per semester thereafter. The Bachelor of Architecture (B.Arch) is a five-year program requiring Class XII (Science) with 45% marks and NATA qualification, with a fee of ₹1,00,000 per semester. The Bachelor of Design (B.Des), available in Interior, Animation, Fashion, UX-UI, Communication, and Product Design specializations, is a four-year course requiring Class XII with 50% marks and CUDAT/UCEED qualification followed by an interview. The fee is ₹1,50,000 per semester. The B.A. LLB (Hons) is a five-year integrated law degree open to Indian nationals who have completed Class XII with 50% marks, with a fee of ₹1,00,000 per semester. The Bachelor of Education (B.Ed) is a two-year program with fees of ₹40,000 per semester. Various other programs in allied health, hospitality, psychology, and media studies are also offered, with fees ranging from ₹50,000 to ₹1,75,000 per semester.
 
-* **Bachelor of Computer Applications (BCA) - AI & Machine Learning** (3 Years)
-    * **Eligibility**: Class XII with 50% in any stream, followed by an interview.
-    * **Fees**: ₹1,00,000 per semester for all 6 semesters.
-* **Bachelor of Computer Applications (BCA) - General** (3 Years)
-    * **Eligibility**: Class XII with 50% in any stream, followed by an interview.
-    * **Fees**: ₹65,000 per semester for all 6 semesters.
-* **Master of Computer Applications (MCA)** (2 Years)
-    * **Eligibility**: Exclusively for Chitkara University BCA graduates.
-    * **Fees**: ₹95,000 per semester for all 4 semesters.
+Campus Facilities and Student Life
 
-#### **Business and Management Programs**
-*Eligibility for all BBA & B.Com programs: Class XII with 50% in any stream, followed by an interview. All 3-year programs have an optional 1-year Honours extension (Sem 7-8).*
+Chitkara University offers advanced infrastructure and facilities to ensure an enriching academic and personal experience. The university provides high-tech classrooms, digital libraries with access to databases like Science Direct and EBSCO, and modern laboratories for all disciplines. The entire campus is Wi-Fi enabled. The hostel facilities are secure and segregated for boys and girls, offering comfortable accommodation, common rooms, TV lounges, and high-speed internet. The university also provides an extensive range of sports facilities, including cricket, football, basketball, tennis, badminton, and swimming pool facilities, along with fully equipped gyms. A 24-hour medical centre ensures round-the-clock healthcare, with all students covered under a comprehensive health insurance policy. Additional amenities include on-campus cafeterias, auditoriums, transport connectivity to nearby cities, and banking services with a UCO Bank counter and a 24/7 ATM.
 
-* **BBA (Professional / Retail / Logistics / FinTech & AI / Data Science & AI / Digital Transformation / Aviation)** (3 Years)
-    * **Fees**: ₹70,000 per semester (Sem 1-2); ₹77,000 per semester (Sem 3-8 for Honours).
-* **Bachelor of Commerce (B.Com) (General or with ACCA)** (3 Years)
-    * **Fees**: ₹70,000 per semester (Sem 1-2); ₹77,000 per semester (Sem 3-8 for Honours).
-* **Bachelor of Arts (B.A.) in Economics with Data Science** (3 Years)
-    * **Fees**: ₹70,000 per semester (Sem 1-2); ₹70,000 per semester (Sem 3-8 for Honours).
-* **Integrated MBA (IPM)** (5 Years)
-    * **Eligibility**: Class XII with 50% in any stream, followed by an interview.
-    * **Fees**: ₹1,50,000 per semester for all 10 semesters.
-* **BBA Honours in Liberal Education** (4 Years)
-    * **Eligibility**: Class XII with 50% in any stream, followed by an interview.
-    * **Fees**: ₹1,50,000 per semester for all 8 semesters.
+Placements and Industry Collaboration
 
-#### **Global Partnership Programs**
-*These programs offer a pathway to transfer to the partner university after 2 years.*
-
-* **B.E. in Computer Science (with Arizona State University)** (4 Years)
-    * **Fees**: ₹2,75,000/sem (Sem 1-4). Continue at Chitkara for ₹1,65,000/sem (Sem 5-8) or transfer.
-* **BBA in Business Data Analytics or AI in Business (with Arizona State University)** (4 Years)
-    * **Fees**: ₹2,50,000/sem (Sem 1-4). Continue at Chitkara for ₹77,000/sem (Sem 5-8) or transfer.
-* **B.E. in Software Engg. or AI & ML (with Deakin University)** (4 Years)
-    * **Fees**: ₹1,80,000/sem (Sem 1-4). Continue at Chitkara for ₹1,65,000/sem (Sem 5-8) or transfer.
-* **B.Com (Hons) with University of Windsor** (4 Years)
-    * **Fees**: ₹1,80,000/sem (Sem 1-4). Continue at Chitkara for ₹75,000/sem (Sem 5-8) or transfer.
-* **BBA / B.Sc Programs (with George Brown College & Trent University)** (4 Years)
-    * **Fees**: ₹1,80,000/sem (Sem 1-4). Continue at Chitkara for ₹75,000/sem (Sem 5-8) or transfer.
-
-#### **Health Sciences, Pharmacy & Other Professional Programs**
-*This section includes a wide range of programs with specific eligibility criteria.*
-
-* **B.Sc. in Nursing (Basic)** (4 Years)
-    * **Punjab Campus Fees**: ₹80,000 per semester.
-    * **HP Campus Fees**: ₹65,000 per semester.
-* **Bachelor of Pharmacy (B.Pharm)** (4 Years)
-    * **Punjab Campus Fees**: ₹1,00,000 per semester.
-    * **HP Campus Fees**: ₹70,000 per semester.
-* **Doctor of Pharmacy (Pharm.D)** (6 Years)
-    * **Fees**: ₹1,20,000 per semester (Sem 1-2); ₹1,32,000 per semester (Sem 3-12).
-* **Bachelor of Architecture (B.Arch)** (5 Years)
-    * **Eligibility**: Class XII with 45% (PCM/Science) + NATA qualification.
-    * **Fees**: ₹1,00,000 per semester.
-* **Bachelor of Design (B.Des)** in Interior, Animation, Fashion, UX-UI, Communication, or Product Design (4 Years)
-    * **Eligibility**: Class XII with 50% + CUDAT/UCEED and interview.
-    * **Fees**: ₹1,50,000 per semester.
-* **B.A. LLB (Honours)** (5 Years)
-    * **Eligibility**: Indian Nationality, Class XII with 50% marks.
-    * **Fees**: ₹1,00,000 per semester.
-* **Bachelor of Education (B.Ed)** (2 Years)
-    * **Fees**: ₹40,000 per semester.
-* ... *and various other programs in Allied Health, Hospitality, Media, and Psychology with fees ranging from ₹50,000 to ₹1,75,000 per semester depending on the course.*
-
----
-
-### **Campus Facilities & Student Life**
-
-Chitkara University provides a comprehensive range of facilities to support academic and personal growth.
-
-* **Academic Facilities**: Modern libraries with digital access (Science Direct, EBSCO), high-tech laboratories for all departments, state-of-the-art classrooms, and a campus-wide Wi-Fi network.
-* **Hostels**: Secure, separate on-campus hostels for boys and girls with amenities like common rooms, TV, high-speed internet, and solar-powered hot water.
-* **Sports & Recreation**: Extensive facilities including a swimming pool, modern gymnasiums, and grounds/courts for cricket, football, basketball, tennis, volleyball, and badminton.
-* **Health Services**: A fully equipped 24-hour medical centre provides primary healthcare, first aid, and emergency care. A comprehensive insurance policy covers students and staff.
-* **General Amenities**: On-campus cafeterias, auditoriums, transport services connecting to Chandigarh, Mohali, and other nearby towns, and banking facilities with an on-campus UCO Bank counter and a 24/7 ATM. 
-
----
-
-### **Placements & Industry Collaboration**
-
-Chitkara University maintains a strong focus on making students industry-ready, reflected in its placement records and corporate partnerships.
-
-* **Placement Highlights**:
-    * The university claims over a 90% placement rate for engineering students.
-    * **2023-24 B.Tech Median Salary**: ₹9.72 LPA.
-    * **2023-24 MBA Median Salary**: ₹11.5 LPA.
-    * **B.E. CSE Highest Packages**: Often range above ₹40 LPA.
-* **Industry Partnerships**: The university has over **300+ MOUs** and collaborations with leading global companies for curriculum development, guest lectures, live projects, and recruitment.
-* **Key Partners & Recruiters**: **Microsoft, Amazon, Deloitte, Infosys, Wipro, Google, HCL, Cognizant, Capgemini, Bosch, Siemens, EY, and Fortis**.
-* **Career Support**: A dedicated Career Development Cell provides comprehensive support, including resume building, interview preparation, industry mentoring, and internship assistance.
+Chitkara University is known for its high placement records and deep industry integration. The university reports placement rates exceeding 90% in engineering and management programs. The 2023–24 academic year recorded a median salary of ₹9.72 LPA for B.Tech students and ₹11.5 LPA for MBA graduates. The highest packages for Computer Science graduates often exceed ₹40 LPA. The university maintains over 300 corporate partnerships with organizations such as Microsoft, Amazon, Deloitte, Infosys, Google, Wipro, Cognizant, Bosch, Siemens, EY, and Fortis. The Career Development Cell at Chitkara provides continuous support through resume workshops, interview training, mentorship, and internship placements to ensure students are fully industry-ready.

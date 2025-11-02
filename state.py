@@ -53,7 +53,7 @@ def clean_all_state():
 async def cleanup_after_delay():
     """Wait a moment then clean up all state"""
     # Not needed - retained for compatibility
-    await asyncio.sleep(3)
+    await asyncio.sleep(2)
     # No action needed - state manager handles cleanup
 
 def estimate_speech_duration(text: str, wpm=150) -> float:

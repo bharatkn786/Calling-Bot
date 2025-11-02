@@ -177,7 +177,7 @@ async def deep_translator_service(text, source_lang, target_lang):
         raise
 
 async def mymemory_translate(text, source_lang, target_lang):
-    """MyMemory translation service"""
+    """MyMemory translation service with chunking for 500-character limit"""
     try:
         # Map language codes to MyMemory format
         lang_map = {
@@ -188,10 +188,67 @@ async def mymemory_translate(text, source_lang, target_lang):
         source_lang = lang_map.get(source_lang, source_lang)
         target_lang = lang_map.get(target_lang, target_lang)
         
-        return MyMemoryTranslator(source=source_lang, target=target_lang, timeout=10).translate(text)
+        # Check if text exceeds MyMemory's 500-character limit
+        if len(text) <= 450:  # Use 450 to be safe
+            return MyMemoryTranslator(source=source_lang, target=target_lang, timeout=10).translate(text)
+        else:
+            # Split text into chunks for long texts
+            return await chunk_translate_mymemory(text, source_lang, target_lang)
+            
     except Exception as e:
         logger.warning(f"MyMemory translation failed: {e}")
         raise
+
+async def chunk_translate_mymemory(text, source_lang, target_lang):
+    """Split text into chunks for MyMemory 500-character limit"""
+    logger.info(f"📝 Text too long ({len(text)} chars), splitting into chunks for MyMemory")
+    
+    # Split text into sentences first to avoid breaking mid-sentence
+    sentences = text.split('. ')
+    chunks = []
+    current_chunk = ""
+    
+    for sentence in sentences:
+        # If adding this sentence would exceed limit, start new chunk
+        if len(current_chunk + sentence + '. ') > 450:
+            if current_chunk:
+                chunks.append(current_chunk.strip())
+                current_chunk = sentence + '. '
+            else:
+                # Single sentence is too long, force split
+                chunks.append(sentence[:450])
+                current_chunk = sentence[450:] + '. ' if len(sentence) > 450 else ""
+        else:
+            current_chunk += sentence + '. '
+    
+    # Add the last chunk
+    if current_chunk:
+        chunks.append(current_chunk.strip())
+    
+    logger.info(f"📋 Split into {len(chunks)} chunks")
+    
+    # Translate each chunk
+    translated_chunks = []
+    for i, chunk in enumerate(chunks):
+        try:
+            logger.info(f"🔄 Translating chunk {i+1}/{len(chunks)} ({len(chunk)} chars)")
+            translator = MyMemoryTranslator(source=source_lang, target=target_lang, timeout=10)
+            translated_chunk = translator.translate(chunk)
+            translated_chunks.append(translated_chunk)
+            
+            # Small delay between chunks to avoid rate limiting
+            if i < len(chunks) - 1:
+                await asyncio.sleep(0.5)
+                
+        except Exception as e:
+            logger.warning(f"❌ Chunk {i+1} translation failed: {e}")
+            # If chunk translation fails, use original chunk
+            translated_chunks.append(chunk)
+    
+    # Join translated chunks
+    result = " ".join(translated_chunks)
+    logger.info(f"✅ Chunked translation completed ({len(result)} chars)")
+    return result
 
 async def libre_translate(text, source_lang, target_lang):
     """LibreTranslate service"""
