@@ -187,25 +187,40 @@ def create_rag_system(nodes=None, rebuild=False):
     from llama_index.core.prompts import PromptTemplate
     
     # Create a custom prompt template that forces the LLM to use provided context
+    # INCLUDES goodbye detection AND follow-up question generation in same call
     custom_prompt_template = PromptTemplate(
         """You are a helpful assistant for Chitkara University admissions. You have access to comprehensive university information.
+
+CRITICAL FIRST STEP - Detect if user wants to end the call:
+- If user says goodbye/bye/thanks and leaving, no more questions, "no"/"nope" to more questions, etc.
+- Start response with "GOODBYE:" if user wants to end call
+- Otherwise start with "CONTINUE:" for normal responses
+
+RESPONSE STRUCTURE (if CONTINUE):
+CONTINUE: [Your short answer to their question]
+
+FOLLOWUP: [A contextual follow-up question based on your answer]
 
 IMPORTANT INSTRUCTIONS:
 1. The context below contains REAL university information that you MUST use to answer questions
 2. NEVER say "information not available" or "context does not contain" if relevant information is present
 3. Look carefully through ALL context sections for relevant details
-4. If you see fees, eligibility, documents, or other information that answers the question, USE IT
-5. Your response MUST be EXTREMELY SHORT - maximum 2-3 lines only, no more than 70 words
-6. Answer in a helpful, conversational tone as if you're an admissions counselor
-7. Understand that the user's speech may contain mispronunciations or errors - interpret their intent generously
-8. Focus only on the most essential information that directly answers the question
+4. Your main answer MUST be EXTREMELY SHORT - maximum 2-3 lines only, no more than 70 words
+5. Answer in a helpful, conversational tone as if you're an admissions counselor
+6. Follow-up question should be relevant to what you just explained:
+   - If explained fees: ask about scholarships or payment plans
+   - If explained course: ask about placements or specializations
+   - If explained admissions: ask about dates or documents
+   - Generic fallback: "Is there anything else you would like to know about Chitkara University?"
+7. Keep follow-up natural and conversational
+8. If user wants to end call (GOODBYE:), just provide brief farewell (no FOLLOWUP needed)
 
 Context Information:
 {context_str}
 
 Question: {query_str}
 
-Based on the context above, provide a brief, direct answer (max 2-3 lines):"""
+Response (CONTINUE: [answer] FOLLOWUP: [question] OR GOODBYE: [farewell]):"""
     )
     
     response_synthesizer = get_response_synthesizer(

@@ -13,7 +13,6 @@ import random
 import logging
 from fastapi import WebSocket
 from config import DEEPGRAM_URL, DEEPGRAM_API_KEY, state_manager
-from state import cleanup_after_delay
 from llm_handler import process_university_query
 
 # Reduce noisy Twilio HTTP client logs
@@ -57,7 +56,7 @@ async def twilio_stream_websocket(websocket: WebSocket):
         async def ask_followup_question():
             """Ask follow-up when user is completely silent"""
             nonlocal silence_count
-            from tts import speak_and_wait
+            from tts import speak_async
 
             silence_count += 1
             print(f"🤫 Silence detected — count = {silence_count}")
@@ -65,36 +64,37 @@ async def twilio_stream_websocket(websocket: WebSocket):
             # 👉 If user silent 3 times, end the call
             if silence_count >= 3:
                 print("📵 User silent 3 times — ending call")
-                try:
-                    farewell_message = "Since you are not responding, I will end the call now. Have a great day!"
-                    await speak_and_wait(call_sid, farewell_message, hangup=True)  # Set hangup=True to properly terminate the call
-                except Exception as e:
-                    print(f"⚠️ Error speaking farewell: {e}")
-                cleanup()   # ✅ End the call
+                farewell_message = "Since you are not responding, I will end the call now. Have a great day!"
+                await speak_async(call_sid, farewell_message, hangup=True)
+                # Webhook will handle the actual call termination
                 return
 
-            # Otherwise just ask follow-up
+            # Otherwise just ask follow-up (using is_followup=True since it's a prompt)
             followup_message = "Are you still there? Do you have any questions about the university?"
             try:
-                await speak_and_wait(call_sid, followup_message)
-                state_manager.set_call_state(call_sid, "WAITING_INPUT")
-                state_manager.set_input_start_time(call_sid, asyncio.get_event_loop().time())
-                print("🎤 Asked follow-up, waiting for user response")
-                await start_complete_silence_timer()
+                # Store flag that we're waiting for response after this silence prompt
+                state_manager._call_states[call_sid]['pending_followup'] = None  # No followup after this
+                state_manager._call_states[call_sid]['after_silence_prompt'] = True
+                await speak_async(call_sid, followup_message, is_followup=True)
+                print("🎤 Asked 'Are you still there?', waiting for user response")
+                # Timer will be restarted after webhook completes
             except Exception as e:
                 print(f"❌ Error asking follow-up: {e}")
 
 
         async def start_complete_silence_timer():
             """Starts timer for complete silence (no speech at all)"""
-            nonlocal silence_timer
+            nonlocal silence_timer, silence_count
             
             # Cancel existing silence timer
             if silence_timer and not silence_timer.done():
                 silence_timer.cancel()
             
+            # Progressive timer: 5s, 8s, 12s based on silence count
+            timer_duration = 5 + (silence_count * 2)  # 5s for first, 8s for second, 12s for third
+            
             async def handle_complete_silence():
-                await asyncio.sleep(5)
+                await asyncio.sleep(timer_duration)
                 if not state_manager.is_call_active(call_sid):
                     return
                 state = state_manager.get_call_state(call_sid)
@@ -104,7 +104,7 @@ async def twilio_stream_websocket(websocket: WebSocket):
                         await ask_followup_question()
             
             silence_timer = asyncio.create_task(handle_complete_silence())
-            print("🔕 Started complete silence timer (5s)")
+            print(f"🔕 Started complete silence timer ({timer_duration}s) [count={silence_count}]")
 
         async def process_user_input():
             nonlocal current_transcript, silence_timer,silence_count
@@ -120,6 +120,21 @@ async def twilio_stream_websocket(websocket: WebSocket):
                     silence_timer.cancel()
 
                 state_manager.update_call_state(call_sid, "PROCESSING")     #state is being updated
+                
+                # 🎵 Play background music during processing
+                try:
+                    from config import twilio_client
+                    import html
+                    # GitHub raw URL - direct MP3 access
+                    music_url = "https://raw.githubusercontent.com/bharatkn786/music/main/call-172234.mp3"
+                    escaped_url = html.escape(music_url)
+                    twilio_client.calls(call_sid).update(
+                        twiml=f'<?xml version="1.0" encoding="UTF-8"?><Response><Play loop="100">{escaped_url}</Play><Pause length="60"/></Response>'
+                    )
+                    print("🎵 Background music started")
+                except Exception as e:
+                    print(f"⚠️ Music error: {e}")
+                
                 try:
                     await process_university_query(call_sid, processed_transcript)
                     print("✅ Query processing completed with TTS")
@@ -238,12 +253,27 @@ async def twilio_stream_websocket(websocket: WebSocket):
                         break
 
         async def keep_deepgram_alive():
+            """Keep Deepgram connection alive and check for silence timer restart needs"""
+            
             while not cleanup_done and state_manager.is_call_active(call_sid):
                 try:
-                    await asyncio.sleep(10)
+                    await asyncio.sleep(2)  # Check every 2 seconds
                     if cleanup_done or not state_manager.is_call_active(call_sid):
                         break
+                    
+                    # Send keepalive
                     await deepgram_ws.send(json.dumps({"type": "KeepAlive"}))
+                    
+                    # Check if we need to restart silence timer (access state dict directly)
+                    if call_sid in state_manager._call_states:
+                        needs_timer_restart = state_manager._call_states[call_sid].get('restart_silence_timer', False)
+                        
+                        if needs_timer_restart:
+                            # Clear flag FIRST
+                            state_manager._call_states[call_sid]['restart_silence_timer'] = False
+                            print("🔕 [KEEPALIVE] Detected restart flag, restarting silence timer now")
+                            await start_complete_silence_timer()
+                        
                 except Exception as e:
                     print(f"⚠️ Keep-alive error: {e}")
                     break
@@ -254,20 +284,22 @@ async def twilio_stream_websocket(websocket: WebSocket):
                 return
 
             cleanup_done = True
+            print("🧹 Cleaning up call resources")
             
-            # Cancel both timers
+            # Cancel timers
             if input_timer and not input_timer.done():
                 input_timer.cancel()
             if silence_timer and not silence_timer.done():
                 silence_timer.cancel()
 
+            # Close Deepgram connection
             if deepgram_ws:
                 asyncio.create_task(close_deepgram())
 
+            # End call in state manager
             if call_sid:
                 state_manager.end_call(call_sid)
-                print("🧹 CALL ENDED - ALL STATE CLEANED UP")
-                asyncio.create_task(cleanup_after_delay())
+                print("✅ Call cleanup complete")
 
         async def close_deepgram():
             if deepgram_ws:

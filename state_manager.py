@@ -162,25 +162,6 @@ class StateManager:
         print(f"🧹 Call {call_sid} ended and cleaned up")
         return True
     
-    def verify_call_with_twilio(self, call_sid: str) -> bool:
-        """Verify call is still active with Twilio API - optimized version"""
-        if not self._twilio_client:
-            return True  # Assume active if no client available
-            
-        try:
-            call_info = self._twilio_client.calls(call_sid).fetch()
-            is_active = call_info.status in ['in-progress', 'ringing']
-            
-            if not is_active:
-                # Auto-cleanup if not active
-                self.end_call(call_sid)
-                
-            return is_active
-        except Exception:
-            # If we can't verify, assume the call ended and clean up
-            self.end_call(call_sid)
-            return False
-    
     # Conversation history management - optimized for speed
     
     def add_to_conversation_history(self, call_sid: str, user_input: str, response: str) -> bool:
@@ -258,59 +239,3 @@ class StateManager:
         with self._write_lock:
             self._active_websockets[call_sid] = websocket
         return True
-    
-    def get_websocket(self, call_sid: str):
-        """Get websocket for a call - no lock for read"""
-        return self._active_websockets.get(call_sid)
-    
-    # Performance monitoring and cleanup methods
-    
-    def get_active_calls_count(self) -> int:
-        """Get number of active calls - no lock needed"""
-        return len(self._call_states)
-    
-    def get_call_ids(self) -> list:
-        """Get list of active call IDs - minimal copying"""
-        return list(self._call_states.keys())
-    
-    def cleanup_all_calls(self) -> None:
-        """Emergency cleanup of all calls - use sparingly"""
-        with self._write_lock:
-            # Fast bulk cleanup
-            websockets = list(self._active_websockets.values())
-            self._call_states.clear()
-            self._conversation_states.clear()
-            self._conversation_history.clear()
-            self._active_websockets.clear()
-        
-        # Close websockets outside of lock
-        for ws in websockets:
-            try:
-                asyncio.create_task(ws.close())
-            except Exception:
-                pass
-        
-        print("🧹 All calls cleaned up")
-    
-    # Backward compatibility - these provide access to the internal state
-    # through a similar interface as the original global dictionaries
-    
-    @property
-    def call_states(self):
-        """For backward compatibility - should be removed once transition is complete"""
-        return self._call_states
-    
-    @property
-    def conversation_states(self):
-        """For backward compatibility - should be removed once transition is complete"""
-        return self._conversation_states
-    
-    @property
-    def conversation_history(self):
-        """For backward compatibility - should be removed once transition is complete"""
-        return self._conversation_history
-    
-    @property
-    def active_websockets(self):
-        """For backward compatibility - should be removed once transition is complete"""
-        return self._active_websockets

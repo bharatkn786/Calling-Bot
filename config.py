@@ -53,6 +53,9 @@ from twilio.rest import Client
 from langchain_google_genai import ChatGoogleGenerativeAI
 from state_manager import StateManager
 
+# Base URL for webhooks
+BASE_URL = "https://pos-mixed-star-thoroughly.trycloudflare.com"
+
 # Force reload of environment variables
 load_dotenv(override=True)
 

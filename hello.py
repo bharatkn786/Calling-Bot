@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 import asyncio
 from twilio.twiml.voice_response import VoiceResponse, Gather
-from config import twilio_client, state_manager
+from config import twilio_client, state_manager, BASE_URL
 
 # Preload RAG system in a separate thread to avoid blocking server startup
 def preload_modules():
@@ -55,7 +55,7 @@ async def start_call(request: Request):
         call = client.calls.create(
             to=phone,
             from_=from_number,
-            url="https://kelly-newer-freight-simon.trycloudflare.com/twiml"
+            url=f"{BASE_URL}/twiml"
         )
         print("📞 Call initiated. SID:", call.sid)
 
@@ -79,7 +79,7 @@ async def start_call(request: Request):
 @app.post("/twiml", response_class=Response)
 async def generate_twiml():
     """Generate TwiML for incoming calls"""
-    stream_url = "wss://kelly-newer-freight-simon.trycloudflare.com/twilio-stream"
+    stream_url = f"wss://{BASE_URL.replace('https://', '')}/twilio-stream"
 
     twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
@@ -96,34 +96,91 @@ async def generate_twiml():
 
 
 @app.post("/speech-complete/{call_sid}")
-async def speech_complete(call_sid: str, request: Request):
-    """Webhook endpoint called by Twilio when TTS speech is complete"""
-    print(f"📣 Speech complete webhook received for call {call_sid}")
-
-    if not state_manager.is_call_active(call_sid):
-        print(f"⚠️ Call {call_sid} no longer active, ignoring webhook")
-        return twilio_response()
-
-    # Small pause to ensure speech is completely finished
-    await asyncio.sleep(1)
+async def speech_complete(call_sid: str):
+    """Webhook called when Twilio finishes speaking"""
+    print(f"📣 [WEBHOOK] Speech complete for {call_sid}")
     
-    # Check if the call should be ended
-    should_hangup = state_manager.should_hangup_after_speech(call_sid)
+    if not state_manager.is_call_active(call_sid):
+        print(f"⚠️ Call {call_sid} already ended")
+        # Return TwiML to end call properly
+        return Response(content='<?xml version="1.0" encoding="UTF-8"?><Response></Response>', 
+                       media_type="application/xml")
+    
+    # Check if we should end call
+    call_state = state_manager._call_states.get(call_sid, {})
+    should_hangup = call_state.get('should_hangup', False)
+    
     if should_hangup:
-        print(f"👋 Ending call {call_sid} after speech completion")
-        
+        print(f"👋 [WEBHOOK] Ending call {call_sid}")
         try:
             twilio_client.calls(call_sid).update(status='completed')
         except Exception as e:
-            print(f"❌ Failed to end call: {e}")
+            print(f"⚠️ Error ending call: {e}")
         state_manager.end_call(call_sid)
-    else:
-        # Update state to WAITING_INPUT so that new user input can be accepted.
-        state_manager.update_call_state(call_sid, 'WAITING_INPUT',
-                                        input_start_time=asyncio.get_event_loop().time())
-        print(f"🎤 Now WAITING_INPUT for call {call_sid} (webhook triggered)")
-        return twilio_response(gather=True)
-    return Response(content="Webhook processed", media_type="text/plain")
+        # Return empty TwiML to end call
+        return Response(content='<?xml version="1.0" encoding="UTF-8"?><Response></Response>', 
+                       media_type="application/xml")
+    
+    # ✅ FIX: Prevent duplicate webhook processing
+    # Check if we're already in WAITING_INPUT state (means webhook already processed)
+    current_state = call_state.get('status')
+    if current_state == 'WAITING_INPUT':
+        print(f"⚠️ [WEBHOOK] Already in WAITING_INPUT, ignoring duplicate call")
+        # Return TwiML to keep call alive (duplicate webhook)
+        return Response(content='<?xml version="1.0" encoding="UTF-8"?><Response><Pause length="3600"/></Response>', 
+                       media_type="application/xml")
+    
+    # Only process if we're in SPEAKING state (legitimate webhook call)
+    if current_state != 'SPEAKING':
+        print(f"⚠️ [WEBHOOK] Unexpected state: {current_state}, ignoring")
+        # Return TwiML to keep call alive
+        return Response(content='<?xml version="1.0" encoding="UTF-8"?><Response><Pause length="3600"/></Response>', 
+                       media_type="application/xml")
+    
+    # ✅ Now safe to transition to WAITING_INPUT
+    print(f"✅ [WEBHOOK] Speech finished, ready for user input")
+    
+    state_manager.update_call_state(call_sid, 'WAITING_INPUT',
+                                   input_start_time=asyncio.get_event_loop().time(),
+                                   restart_silence_timer=True)
+    
+    print(f"🎤 [WEBHOOK] Now WAITING_INPUT for {call_sid}")
+    
+    # ✅ CRITICAL FIX: Return TwiML to keep call alive, not plain text
+    # Twilio expects XML response after <Redirect>
+    twiml_response = """<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Pause length="3600"/>
+</Response>"""
+    
+    return Response(content=twiml_response, media_type="application/xml")
+
+
+# ❌ OLD FOLLOW-UP CODE (commented out - now using combined message)
+# # Check if this was main response or follow-up
+# # is_followup = call_state.get('is_followup', True)
+# # 
+# # if not is_followup:
+# #     # Main response just finished, now speak follow-up
+# #     print(f"🔄 [WEBHOOK] Main response finished, speaking follow-up now")
+# #     
+# #     # Get the pending follow-up message
+# #     follow_up = call_state.get('pending_followup', 'Is there anything else you would like to know about Chitkara University?')
+# #     
+# #     # Speak follow-up in background (don't wait for it)
+# #     from tts import speak_async
+# #     asyncio.create_task(speak_async(call_sid, follow_up, hangup=False, is_followup=True))
+# #     
+# #     # Clear pending follow-up
+# #     if 'pending_followup' in state_manager._call_states[call_sid]:
+# #         del state_manager._call_states[call_sid]['pending_followup']
+# #     
+# #     # Respond immediately to avoid timeout
+# #     return Response(content="Follow-up queued", media_type="text/plain")
+# # 
+# # # Follow-up finished, now transition to WAITING_INPUT
+# # print(f"✅ [WEBHOOK] Follow-up finished, ready for user input")
+
 
 def twilio_response(gather=False):
     """Generate a TwiML response for Twilio callbacks"""
