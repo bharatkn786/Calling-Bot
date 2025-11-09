@@ -32,8 +32,6 @@ from pathlib import Path
 import config
 import asyncio
 
-# Import for backward compatibility
-# import faiss
 from sentence_transformers import SentenceTransformer
 
 # Configure debug handler for visibility into retrieval process
@@ -173,14 +171,16 @@ def create_rag_system(nodes=None, rebuild=False):
         print(f"✓ Index built and saved to {_INDEX_STORAGE_PATH}")
     
     # Create retriever with good configuration
+    # Retrieve more chunks initially so reranker has more to work with
     retriever = index.as_retriever(
-        similarity_top_k=3
+        similarity_top_k=3  # Get top 3 chunks (cast wide net)
     )
     
     # Create reranker for improved retrieval precision
+    # Reranker will re-score those 10 chunks and return top 3 best ones
     reranker = SentenceTransformerRerank(
         model="cross-encoder/ms-marco-MiniLM-L-6-v2",
-        top_n=5
+        top_n=3  # Return only top 3 after reranking (high quality)
     )
     
     # Configure response synthesizer with streaming support and custom prompt
@@ -206,7 +206,9 @@ IMPORTANT INSTRUCTIONS:
 2. NEVER say "information not available" or "context does not contain" if relevant information is present
 3. Look carefully through ALL context sections for relevant details
 4. Your main answer MUST be EXTREMELY SHORT - maximum 2-3 lines only, no more than 70 words
-5. Answer in a helpful, conversational tone as if you're an admissions counselor
+
+5. Answer in a helpful, conversational tone as if you're an admissions counselor and 
+Convert only currency amounts to Indian words (e.g., 150000 → one lakh fifty thousand); keep phone numbers, IDs, and years as digits
 6. Follow-up question should be relevant to what you just explained:
    - If explained fees: ask about scholarships or payment plans
    - If explained course: ask about placements or specializations
@@ -400,260 +402,6 @@ def query_llm_with_data(translated_input, conversation_context, original_query=N
         print(f"❌ Error in RAG query: {e}")
         traceback.print_exc()
         return "I'm having trouble processing your request right now. Could you please repeat your question?"
-        
-# New function for streaming responses
-def query_llm_with_data_streaming(translated_input, conversation_context, original_query=None, call_sid=None):
-    """
-    Query with Gemini streaming - prints to terminal in real-time.
-    
-    Args:
-        translated_input (str): The user's translated query
-        conversation_context (str): Context from previous conversation
-        original_query (str): The original query before enhancement
-        call_sid (str): The call ID to check if the call is still active
-        
-    Returns:
-        str: The complete LLM response after streaming
-    """
-    print(f"\n{'='*80}")
-    print(f"🎯 USER QUERY: {translated_input}")
-    print(f"{'='*80}")
-    
-    # Check if call is still active
-    if call_sid:
-        try:
-            from config import state_manager
-            if hasattr(state_manager, 'is_call_active'):
-                if not state_manager.is_call_active(call_sid):
-                    print(f"⚠️ Call {call_sid} no longer active, cancelling LLM request")
-                    return "Call ended."
-        except ImportError:
-            pass
-    
-    # Initialize RAG system
-    rag_components = create_rag_system()
-    query_engine = rag_components["query_engine"]
-    
-    # Build enhanced prompt
-    enhanced_prompt = translated_input
-    if conversation_context:
-        enhanced_prompt = f"{conversation_context}\n\nCurrent question: {translated_input}"
-        print(f"🔍 Enhanced query with conversation context: True")
-    else:
-        print(f"🔍 Enhanced query with conversation context: False")
-    
-    try:
-        # Get retrieved nodes to show context
-        retrieved_nodes = rag_components["retriever"].retrieve(enhanced_prompt)
-        
-        print("\n=== DATA BEING PASSED TO THE LLM ===")
-        for node in retrieved_nodes:
-            print(f"\n{node.get_content()}")
-            print("=" * 80)
-        
-        print(f"\n{'='*80}")
-        print("🤖 GEMINI STREAMING RESPONSE:")
-        print(f"{'='*80}\n")
-        
-        # Query with streaming
-        start_time = datetime.now()
-        streaming_response = query_engine.query(enhanced_prompt)
-        
-        # Collect complete response while printing chunks
-        complete_response = ""
-        
-        # Check if streaming is available
-        if hasattr(streaming_response, 'response_gen'):
-            # Stream and print each chunk as it arrives
-            print("\n🔄 STREAMING CHUNKS (each [] is a separate chunk):")
-            chunk_count = 0
-            
-            for chunk in streaming_response.response_gen:
-                if chunk:  # Process any non-empty chunks
-                    chunk_count += 1
-                    # Make each chunk visually distinct with brackets and chunk number
-                    print(f"\n[Chunk {chunk_count}]: {chunk}", flush=True)
-                    complete_response += chunk
-                    
-                    # Small delay for terminal display
-                    import time
-                    time.sleep(0.1)
-            
-            print(f"\n✅ Total chunks received: {chunk_count}")
-        else:
-            # Fallback if streaming not available
-            print("\n⚠️ Streaming not available, using regular response:")
-            complete_response = str(streaming_response)
-            print(complete_response)
-        
-        end_time = datetime.now()
-        duration = (end_time - start_time).total_seconds()
-        
-        print(f"\n\n{'='*80}")
-        print(f"✅ STREAMING COMPLETE - Duration: {duration:.2f} seconds")
-        print(f"📊 Response length: {len(complete_response)} characters")
-        print(f"📝 Complete response: {complete_response}")
-        print(f"{'='*80}\n")
-        
-        return complete_response
-        
-    except Exception as e:
-        import traceback
-        print(f"❌ Error in streaming RAG query: {e}")
-        traceback.print_exc()
-        return "I'm having trouble processing your request right now. Could you please repeat your question?"
-
-# Backward compatibility functions for old FAISS-based code
-
-# Legacy function to get relevant documents
-def get_relevant_documents(query_text, db=None, chunks=None):
-    """
-    Legacy function to search documents and return the relevant content.
-    Uses the new RAG system but formats the output to match the old function.
-    
-    Args:
-        query_text (str): The user's query text
-        db: Legacy parameter (ignored)
-        chunks: Legacy parameter (ignored)
-    
-    Returns:
-        str: The formatted document content
-    """
-    print(f"🔍 Using new RAG system to retrieve documents for: '{query_text}'")
-    
-    try:
-        # Initialize the RAG system
-        rag_components = create_rag_system()
-        
-        # Get documents using retriever
-        results = rag_components["retriever"].retrieve(query_text)
-        
-        # Process results
-        all_node_ids = set()
-        combined_nodes = []
-        
-        for node in results:
-            if node.node_id not in all_node_ids:
-                all_node_ids.add(node.node_id)
-                combined_nodes.append(node)
-        
-        # Apply reranking to get the most relevant results
-        reranked_nodes = rag_components["reranker"].postprocess_nodes(
-            combined_nodes,
-            query_str=query_text
-        )
-        
-        # Format context from nodes (similar to old code)
-        contexts = []
-        print("\n=== DATA BEING PASSED TO THE LLM ===")
-        for node in reranked_nodes[:3]:  # Limit to top 3 for conciseness
-            content = node.get_content()
-            contexts.append(content)
-            print(f"\n{content}")
-            print("=" * 80)
-        
-        # Format context
-        context = "\n\n".join(contexts)
-        
-        return context
-    except Exception as e:
-        print(f"❌ Error retrieving relevant documents: {e}")
-        return "No relevant information found."
-
-# Legacy compatibility for old FAISS code
-# This helps maintain compatibility with code that expects FAISS objects
-class LegacyFAISSCompatibility:
-    """
-    A compatibility class that emulates the FAISS API for legacy code.
-    """
-    def __init__(self):
-        self.rag_components = None
-    
-    def similarity_search_with_score(self, query, k=2):
-        """Emulate FAISS similarity search with score"""
-        # Ensure RAG system is initialized
-        if self.rag_components is None:
-            self.rag_components = create_rag_system()
-        
-        try:
-            # Get results using retriever
-            results = self.rag_components["retriever"].retrieve(query)
-            
-            # Convert to format expected by old code
-            # In FAISS results were (doc, score) tuples where lower score is better
-            formatted_results = []
-            for i, node in enumerate(results[:k*2]):
-                # Create a document with metadata and page_content
-                doc = type('LegacyDocument', (), {
-                    'metadata': {'chunk_id': i},
-                    'page_content': node.get_content()
-                })
-                # Simulate FAISS score (lower is better, 0 to 1 range)
-                # Simple heuristic: first results get better scores
-                score = 0.1 + (i * 0.05)
-                formatted_results.append((doc, score))
-            
-            return formatted_results
-        except Exception as e:
-            print(f"❌ Error in legacy compatibility layer: {e}")
-            # Return an empty result on error
-            return []
-
-# Create a global instance of the legacy compatibility layer
-db = LegacyFAISSCompatibility()
-
-# Legacy function for smart_search
-def smart_search(query, db, chunks, k=1):
-    """
-    Legacy compatibility function for the old smart_search.
-    Uses the new RAG system but formats the output to match the old function.
-    """
-    print(f"\nSearching for: {query}")
-    
-    try:
-        # Initialize the RAG system
-        rag_components = create_rag_system()
-        
-        # Get documents using the retriever
-        results = rag_components["retriever"].retrieve(query)
-        
-        # Deduplicate results
-        all_node_ids = set()
-        combined_nodes = []
-        
-        for node in results:
-            if node.node_id not in all_node_ids:
-                all_node_ids.add(node.node_id)
-                combined_nodes.append(node)
-        
-        # Apply reranking
-        reranked_nodes = rag_components["reranker"].postprocess_nodes(
-            combined_nodes,
-            query_str=query
-        )
-        
-        # Convert to legacy document format
-        filtered_results = []
-        for i, node in enumerate(reranked_nodes[:k]):
-            # Create a document with metadata and page_content
-            doc = type('LegacyDocument', (), {
-                'metadata': {'chunk_id': i},
-                'page_content': node.get_content()
-            })
-            filtered_results.append(doc)
-        
-        # Debug output similar to old function
-        if filtered_results:
-            doc = filtered_results[0]
-            preview = doc.page_content[:100] + "..." if len(doc.page_content) > 100 else doc.page_content
-            print(f"Found relevant content (preview): {preview}")
-        
-        return filtered_results
-    
-    except Exception as e:
-        print(f"❌ Error in legacy smart_search: {e}")
-        # Return empty results on error
-        return []
 
 # Print information if script is run directly
 if __name__ == "__main__":
@@ -668,7 +416,7 @@ if __name__ == "__main__":
     
     conversation_history = ""
     
-    print("\nType 'exit' to quit, 'stream' to toggle streaming, 'docs' to test document retrieval, or your question to get an answer.")
+    print("\nType 'exit' to quit, 'stream' to toggle streaming, 'history' to view conversation history, or ask your question.")
     streaming_mode = True
     print(f"Streaming mode: {'ON' if streaming_mode else 'OFF'}")
     
@@ -687,13 +435,6 @@ if __name__ == "__main__":
         if user_input.lower() == 'history':
             print("\nConversation History:")
             print(conversation_history)
-            continue
-            
-        if user_input.lower() == 'docs':
-            test_query = input("Enter query for retrieving documents: ")
-            print("\nRetrieving relevant documents...")
-            docs = get_relevant_documents(test_query)
-            print(f"\nRetrieved content:\n{docs}")
             continue
         
         print("\nProcessing your question...")

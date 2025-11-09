@@ -54,7 +54,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from state_manager import StateManager
 
 # Base URL for webhooks
-BASE_URL = "https://pos-mixed-star-thoroughly.trycloudflare.com"
+BASE_URL = "https://niagara-faqs-mba-wagon.trycloudflare.com"
 
 # Force reload of environment variables
 load_dotenv(override=True)
@@ -64,7 +64,7 @@ DEEPGRAM_API_KEY = os.getenv("DEEPGRAM_API_KEY")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 TWILIO_ACCOUNT_SID = os.getenv("twilio_sid")
 TWILIO_AUTH_TOKEN = os.getenv("twilio_token")
-
+twilio_from_number=os.getenv("YOUR_TWILIO_PHONE_NUMBER")
 # Initialize clients
 twilio_client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
 
@@ -87,7 +87,7 @@ except Exception as e:
 # )
 DEEPGRAM_URL = (
     "wss://api.deepgram.com/v1/listen?encoding=mulaw&sample_rate=8000&channels=1"
-    "&model=nova-2&punctuate=true&interim_results=false&keepalive=true&language=hi"
+    "&model=nova-2&punctuate=true&interim_results=false&language=hi"
 )
 # DEEPGRAM_URL = (
 #     "wss://api.deepgram.com/v1/listen?encoding=mulaw&sample_rate=8000&channels=1"

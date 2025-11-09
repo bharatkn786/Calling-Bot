@@ -91,7 +91,7 @@ async def twilio_stream_websocket(websocket: WebSocket):
                 silence_timer.cancel()
             
             # Progressive timer: 5s, 8s, 12s based on silence count
-            timer_duration = 5 + (silence_count * 2)  # 5s for first, 8s for second, 12s for third
+            timer_duration = 6 + (silence_count * 2)  # 5s for first, 8s for second, 12s for third
             
             async def handle_complete_silence():
                 await asyncio.sleep(timer_duration)
@@ -146,8 +146,8 @@ async def twilio_stream_websocket(websocket: WebSocket):
                 except Exception as e:
                     print(f"❌ Error in process_university_query: {e}")
                     if state_manager.is_call_active(call_sid):
-                        state_manager.set_call_state(call_sid, "WAITING_INPUT")
-                        state_manager.set_input_start_time(call_sid, asyncio.get_event_loop().time())
+                        state_manager.update_call_state(call_sid, "WAITING_INPUT",
+                                                       input_start_time=asyncio.get_event_loop().time())
                         print("🎤 Reset to WAITING_INPUT after error")
                         await start_complete_silence_timer()
 
@@ -165,7 +165,7 @@ async def twilio_stream_websocket(websocket: WebSocket):
             last_speech_time = asyncio.get_event_loop().time()
 
             async def handle_timeout():
-                await asyncio.sleep(5)
+                await asyncio.sleep(4)
                 if not state_manager.is_call_active(call_sid):
                     return
                 state = state_manager.get_call_state(call_sid)
@@ -179,7 +179,7 @@ async def twilio_stream_websocket(websocket: WebSocket):
                     await start_complete_silence_timer()
 
             input_timer = asyncio.create_task(handle_timeout())
-            print("⏰ Started speech silence timer (5s)")
+            print("⏰ Started speech silence timer (4s)")
 
         async def forward_audio_to_deepgram():
             nonlocal call_sid, deepgram_ws
@@ -197,8 +197,8 @@ async def twilio_stream_websocket(websocket: WebSocket):
                         state_manager.register_call(call_sid, "SPEAKING")
                         print(f"📞 NEW CALL CONNECTED: {call_sid}")
 
-                        state_manager.set_call_state(call_sid, "WAITING_INPUT")
-                        state_manager.set_input_start_time(call_sid, asyncio.get_event_loop().time())
+                        state_manager.update_call_state(call_sid, "WAITING_INPUT",
+                                                       input_start_time=asyncio.get_event_loop().time())
                         print("🎤 Ready for user input")
                         
                         # Start silence detection for initial input
@@ -253,16 +253,30 @@ async def twilio_stream_websocket(websocket: WebSocket):
                         break
 
         async def keep_deepgram_alive():
-            """Keep Deepgram connection alive and check for silence timer restart needs"""
+            """Keep Deepgram connection alive by sending silence packets during SPEAKING/PROCESSING"""
+            
+            # µ-law silence packet (20ms of silence at 8kHz = 160 bytes)
+            silence_packet = b'\xff' * 160
             
             while not cleanup_done and state_manager.is_call_active(call_sid):
                 try:
-                    await asyncio.sleep(2)  # Check every 2 seconds
+                    await asyncio.sleep(1)  # Check every 500ms
                     if cleanup_done or not state_manager.is_call_active(call_sid):
                         break
                     
-                    # Send keepalive
-                    await deepgram_ws.send(json.dumps({"type": "KeepAlive"}))
+                    # Get current call state
+                    current_status = state_manager.get_call_state(call_sid)
+                    
+                    # Send silence packets ONLY during SPEAKING or PROCESSING
+                    # This prevents Deepgram timeout when bot is talking (no audio from user)
+                    if current_status in ["SPEAKING", "PROCESSING"]:
+                        if deepgram_ws and hasattr(deepgram_ws, 'send'):
+                            try:
+                                await deepgram_ws.send(silence_packet)
+                                # Uncomment below for debugging
+                                # print(f"🔇 [{current_status}] Sent silence packet")
+                            except Exception:
+                                pass  # Connection closed, ignore
                     
                     # Check if we need to restart silence timer (access state dict directly)
                     if call_sid in state_manager._call_states:
@@ -275,8 +289,8 @@ async def twilio_stream_websocket(websocket: WebSocket):
                             await start_complete_silence_timer()
                         
                 except Exception as e:
-                    print(f"⚠️ Keep-alive error: {e}")
-                    break
+                    # Silent failure to avoid log spam
+                    pass
 
         def cleanup():
             nonlocal cleanup_done, input_timer, silence_timer

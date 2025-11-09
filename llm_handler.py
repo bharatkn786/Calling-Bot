@@ -380,14 +380,13 @@ async def process_university_query(call_sid: str, user_input: str):
 
     # Import query_llm_with_data from simple_rag.py here to avoid circular imports
     try:
-        from simple_rag import query_llm_with_data_streaming
         from simple_rag import query_llm_with_data
         print(f"🔄 Using improved RAG-enhanced query system with SentenceSplitter...")
         
         # Use the simple_rag function to get a response based on document search
         try:            
             response = await asyncio.wait_for(
-                asyncio.to_thread(lambda: query_llm_with_data_streaming(
+                asyncio.to_thread(lambda: query_llm_with_data(
                     translated_input, 
                     conversation_context, 
                     call_sid=call_sid

@@ -19,6 +19,10 @@ class StateManager:
         self._conversation_history = defaultdict(list)
         self._active_websockets = {}
         
+        # Webhook duplicate prevention - race condition protection
+        self._webhook_processing = set()  # Track which calls are processing webhooks
+        self._webhook_lock = threading.Lock()  # Separate lock for webhook operations
+        
         # Reference to Twilio client for call verification
         self._twilio_client = twilio_client
         
@@ -74,22 +78,6 @@ class StateManager:
             if additional_data:
                 state.update(additional_data)
                 
-        return True
-            
-    def set_call_state(self, call_sid: str, new_state: str) -> bool:
-        """Set the call status state - fastest path for status updates"""
-        # No lock needed for read check
-        if call_sid not in self._call_states:
-            return False
-        
-        # Minimal lock scope for write
-        with self._write_lock:
-            if call_sid not in self._call_states:
-                return False
-            
-            self._call_states[call_sid]['status'] = new_state
-            self._call_states[call_sid]['last_update'] = asyncio.get_event_loop().time()
-            
         return True
             
     def set_input_start_time(self, call_sid: str, timestamp=None) -> bool:
@@ -151,6 +139,10 @@ class StateManager:
             self._conversation_states.pop(call_sid, None)
             self._conversation_history.pop(call_sid, None)
             websocket = self._active_websockets.pop(call_sid, None)
+        
+        # Clean up webhook processing flag (outside main lock to avoid deadlock)
+        with self._webhook_lock:
+            self._webhook_processing.discard(call_sid)
         
         # Close websocket outside of lock to avoid blocking
         if websocket:
@@ -228,6 +220,29 @@ class StateManager:
     def get_language(self, call_sid: str) -> str:
         """Get the detected language for a call - no lock needed"""
         return self._conversation_states[call_sid].get('detected_lang', 'en')
+    
+    # Webhook duplicate prevention - race condition protection
+    
+    def start_webhook_processing(self, call_sid: str) -> bool:
+        """
+        Mark that webhook is being processed for this call.
+        Returns True if we can proceed, False if already processing.
+        Thread-safe for multiple concurrent calls.
+        """
+        with self._webhook_lock:
+            if call_sid in self._webhook_processing:
+                print(f"🚫 Webhook already processing for {call_sid}")
+                return False  # Already processing, reject duplicate
+            
+            self._webhook_processing.add(call_sid)
+            print(f"✅ Started webhook processing for {call_sid}")
+            return True
+    
+    def end_webhook_processing(self, call_sid: str):
+        """Mark that webhook processing is complete"""
+        with self._webhook_lock:
+            self._webhook_processing.discard(call_sid)
+            print(f"🏁 Ended webhook processing for {call_sid}")
     
     # WebSocket management - optimized
     
