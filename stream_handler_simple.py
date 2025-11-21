@@ -14,13 +14,14 @@ import logging
 from fastapi import WebSocket
 from config import DEEPGRAM_URL, DEEPGRAM_API_KEY, state_manager
 from llm_handler import process_university_query
+from database import save_conversation
 
 # Reduce noisy Twilio HTTP client logs
 logging.getLogger('twilio').setLevel(logging.WARNING)
 logging.getLogger("twilio.http_client").setLevel(logging.WARNING)
 
-async def connect_to_deepgram(retries: int = 5, base_delay: float = 2.0):
-    """Try to connect to Deepgram with retry/backoff"""
+async def connect_to_deepgram(retries: int = 3, base_delay: float = 2.0):
+    """Try to connect to Deepgram with retry/backoff and max attempts limit"""
     for attempt in range(retries):
         try:
             ws = await asyncio.wait_for(
@@ -35,7 +36,8 @@ async def connect_to_deepgram(retries: int = 5, base_delay: float = 2.0):
         except (websockets.exceptions.ConnectionClosedError, asyncio.TimeoutError, Exception) as e:
             wait = base_delay * (2 ** attempt) + random.random()
             print(f"⚠️ Deepgram connect failed (attempt {attempt+1}) → retrying in {wait:.1f}s | {e}")
-            await asyncio.sleep(wait)
+            if attempt < retries - 1:  # Don't wait after the last attempt
+                await asyncio.sleep(wait)
     print("❌ Could not connect to Deepgram after retries")
     return None
 
@@ -47,6 +49,8 @@ async def twilio_stream_websocket(websocket: WebSocket):
     silence_timer = None  # Timer for complete silence detection
     last_speech_time = None  # Track when user last spoke
     silence_count = 0  # 👉 Counts how many times user stayed silent
+    deepgram_reconnect_count = 0  # 🔧 Track reconnection attempts
+    max_deepgram_reconnects = 10  # 🔧 Maximum reconnection attempts
 
     try:
         deepgram_ws = await connect_to_deepgram()
@@ -65,13 +69,37 @@ async def twilio_stream_websocket(websocket: WebSocket):
             if silence_count >= 3:
                 print("📵 User silent 3 times — ending call")
                 farewell_message = "Since you are not responding, I will end the call now. Have a great day!"
+                
+                # Save farewell message to database
+                try:
+                    save_conversation(call_sid, "NO_RESPONSE_3_TIMES", farewell_message)
+                    print(f"💾 Farewell message saved to database for call {call_sid}")
+                except Exception as e:
+                    print(f"⚠️ Failed to save farewell message: {e}")
+                
                 await speak_async(call_sid, farewell_message, hangup=True)
+                
+                # Set a backup timer to force cleanup if webhook fails
+                async def force_cleanup_after_silence():
+                    await asyncio.sleep(10)  # Wait 10 seconds for speech to complete
+                    if state_manager.is_call_active(call_sid):
+                        print(f"🚨 Force cleaning up call {call_sid} after silence timeout")
+                        cleanup()
+                
+                asyncio.create_task(force_cleanup_after_silence())
                 # Webhook will handle the actual call termination
                 return
 
             # Otherwise just ask follow-up (using is_followup=True since it's a prompt)
             followup_message = "Are you still there? Do you have any questions about the university?"
             try:
+                # Save follow-up message to database
+                try:
+                    save_conversation(call_sid, "SILENCE_DETECTED", followup_message)
+                    print(f"💾 Silence follow-up message saved to database for call {call_sid}")
+                except Exception as e:
+                    print(f"⚠️ Failed to save silence follow-up message: {e}")
+                
                 # Store flag that we're waiting for response after this silence prompt
                 state_manager._call_states[call_sid]['pending_followup'] = None  # No followup after this
                 state_manager._call_states[call_sid]['after_silence_prompt'] = True
@@ -182,7 +210,7 @@ async def twilio_stream_websocket(websocket: WebSocket):
             print("⏰ Started speech silence timer (4s)")
 
         async def forward_audio_to_deepgram():
-            nonlocal call_sid, deepgram_ws
+            nonlocal call_sid, deepgram_ws, deepgram_reconnect_count
             while True:
                 try:
                     data = await websocket.receive_text()
@@ -209,9 +237,16 @@ async def twilio_stream_websocket(websocket: WebSocket):
                         try:
                             await deepgram_ws.send(payload)
                         except Exception as e:
-                            print(f"🚨 Lost Deepgram during send: {e}")
+                            deepgram_reconnect_count += 1
+                            if deepgram_reconnect_count > max_deepgram_reconnects:
+                                print(f"❌ Max Deepgram reconnection attempts reached in audio forward. Ending call.")
+                                cleanup()
+                                break
+                            print(f"🚨 Lost Deepgram during send: {e} (Attempt {deepgram_reconnect_count}/{max_deepgram_reconnects})")
                             deepgram_ws = await connect_to_deepgram()
                             if not deepgram_ws:
+                                print("❌ Failed to reconnect to Deepgram in audio forward. Ending call.")
+                                cleanup()
                                 break
 
                     elif message["event"] == "stop":
@@ -224,7 +259,7 @@ async def twilio_stream_websocket(websocket: WebSocket):
                     break
 
         async def process_deepgram_transcripts():
-            nonlocal deepgram_ws, current_transcript
+            nonlocal deepgram_ws, current_transcript, deepgram_reconnect_count
 
             while not cleanup_done and state_manager.is_call_active(call_sid):
                 try:
@@ -247,9 +282,20 @@ async def twilio_stream_websocket(websocket: WebSocket):
                                 await start_silence_timer()
 
                 except (websockets.exceptions.ConnectionClosedError, Exception) as e:
-                    print(f"🚨 Deepgram connection error: {e}. Reconnecting...")
+                    if cleanup_done or not state_manager.is_call_active(call_sid):
+                        break
+                    
+                    deepgram_reconnect_count += 1
+                    if deepgram_reconnect_count > max_deepgram_reconnects:
+                        print(f"❌ Max Deepgram reconnection attempts ({max_deepgram_reconnects}) reached. Ending call.")
+                        cleanup()
+                        break
+                    
+                    print(f"🚨 Deepgram connection error: {e}. Reconnecting... (Attempt {deepgram_reconnect_count}/{max_deepgram_reconnects})")
                     deepgram_ws = await connect_to_deepgram()
                     if not deepgram_ws:
+                        print("❌ Failed to reconnect to Deepgram. Ending call.")
+                        cleanup()
                         break
 
         async def keep_deepgram_alive():
@@ -306,7 +352,7 @@ async def twilio_stream_websocket(websocket: WebSocket):
             if silence_timer and not silence_timer.done():
                 silence_timer.cancel()
 
-            # Close Deepgram connection
+            # Close Deepgram connection immediately to prevent timeout loops
             if deepgram_ws:
                 asyncio.create_task(close_deepgram())
 

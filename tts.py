@@ -368,7 +368,6 @@
 import asyncio
 import traceback
 from config import twilio_client, state_manager, call_states, conversation_states, active_websockets, BASE_URL
-from state import estimate_speech_duration, cleanup_after_delay
 from_number = "+19804487778"  # Must be string with +
 to_number = "+919996420826"   # Must be string with +
 
@@ -565,9 +564,10 @@ async def speak_async(call_sid: str, text: str, hangup: bool = False, is_followu
     
     # ✅ ALWAYS use <Redirect> to know when speech finishes
     # The webhook will handle state changes properly
+    # Using <prosody rate="slow"> to reduce speaking speed
     twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="{voice}" language="{language_code}">{cleaned_text}</Say>
+  <Say voice="{voice}" language="{language_code}"><prosody rate="x-slow">{cleaned_text}</prosody></Say>
   <Redirect method="POST">{webhook_url}</Redirect>
 </Response>"""
     

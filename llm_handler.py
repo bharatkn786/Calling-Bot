@@ -292,6 +292,7 @@ from tts import speak_async
 from langdetect import detect
 from translator_utils import robust_translate, translate_to_english, translate_from_english, has_hindi_characters
 from simple_rag import query_llm_with_data
+from database import save_conversation
 async def process_university_query(call_sid: str, user_input: str):
     """Process user query with Gemini for Chitkara University information"""
     print(f"🤖 Processing query for call {call_sid}: {user_input}")
@@ -467,6 +468,13 @@ async def process_university_query(call_sid: str, user_input: str):
             except Exception as e:
                 print(f"⚠️ Goodbye translation error, using default: {e}")
                 goodbye_msg = "चितकारा विश्वविद्यालय को कॉल करने के लिए धन्यवाद। आपका दिन शुभ हो!"
+
+        # 💾 Save goodbye conversation to database
+        try:
+            save_conversation(call_sid, user_input, goodbye_msg)
+            print(f"💾 Goodbye conversation saved to database: Q: {user_input}... A: {goodbye_msg}...")
+        except Exception as e:
+            print(f"⚠️ Failed to save goodbye conversation to database: {e}")
         
         # Speak goodbye and end call
         await speak_async(call_sid, goodbye_msg, hangup=True)
@@ -530,6 +538,15 @@ async def process_university_query(call_sid: str, user_input: str):
     
     # ✅ NEW: Combine main response + follow-up in SINGLE TTS call
     combined_message = f"{translated_main}. {translated_followup}"
+
+    # 💾 Save conversation to database - save complete response that user heard
+    try:
+        # Save the complete response (both answer and follow-up) in English for database consistency
+        full_response_for_db = f"{main_response}. {followup_question}"
+        save_conversation(call_sid, user_input, full_response_for_db)
+        print(f"💾 Conversation saved to database: Q: {user_input}... A: {full_response_for_db}...")
+    except Exception as e:
+        print(f"⚠️ Failed to save conversation to database: {e}")
     
     print(f"🔊 Speaking combined message: answer + follow-up")
     await speak_async(call_sid, combined_message, hangup=False, is_followup=False)

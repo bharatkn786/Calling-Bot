@@ -1,3 +1,4 @@
+
 import os
 import threading
 import time
@@ -8,13 +9,15 @@ from stream_handler_simple import twilio_stream_websocket
 from twilio.rest import Client
 from dotenv import load_dotenv
 
+
+
 import asyncio
 from twilio.twiml.voice_response import VoiceResponse, Gather
 from config import twilio_client, state_manager, BASE_URL, twilio_from_number
 
 # Import security function for Twilio signature verification
 from security import verify_twilio_request
-
+from database import update_call_status,save_call_to_db,save_conversation
 # Load environment variables
 load_dotenv()
 
@@ -66,29 +69,46 @@ async def start_call(request: Request):
         print(f"📞 Calling {name} at {phone}")
 
         client = Client(account_sid, auth_token)
-
+        try:
         # Make the call
-        call = client.calls.create(
-            to=phone,
-            from_=from_number,
-            url=f"{BASE_URL}/twiml"
-        )
-        print("📞 Call initiated. SID:", call.sid)
+            call = client.calls.create(
+                to=phone,
+                from_=from_number,
+                url=f"{BASE_URL}/twiml",
+                status_callback=f"{BASE_URL}/call-status" , # 👈 Add this
+                status_callback_event=["queued", "ringing", "answered", "completed", "busy", "failed", "no-answer"]
+            )
+            call_sid = call.sid
+            print("📞 Call initiated. SID:", call.sid)
 
-        return templates.TemplateResponse("index.html", {
-            "request": request,
-            "called_name": name,
-            "called_number": phone,
-            "error_message": None
-        })
+            # ✅ Save call to database
+            save_call_to_db(call_sid, phone, name, "initiated")
+            
+            # Update call status to 'calling'
+            update_call_status(call_sid, "calling")
 
+            return templates.TemplateResponse("index.html", {
+                "request": request,
+                "called_name": name,
+                "called_number": phone,
+                "error_message": None
+            })
+
+        except Exception as e:
+            print(f"❌ Error making call: {e}")
+            return templates.TemplateResponse("index.html", {
+                "request": request,
+                "called_name": None,
+                "called_number": None,
+                "error_message": "❌ Failed to initiate call. Please check the number and try again."
+            })
     except Exception as e:
-        print(f"❌ Error making call: {e}")
+        print(f"❌ Unexpected error: {e}")
         return templates.TemplateResponse("index.html", {
             "request": request,
             "called_name": None,
             "called_number": None,
-            "error_message": "❌ Failed to initiate call. Please check the number and try again."
+            "error_message": "⚠️ Internal server error. Please try again later."
         })
 
 
@@ -98,11 +118,24 @@ async def generate_twiml(request: Request):
     # ✅ Verify request is from Twilio
     await verify_twilio_request(request)
     
+    # Get call_sid from the request
+    form = await request.form()
+    call_sid = form.get("CallSid")
+    
+    # Save initial greeting to database
+    initial_greeting = "Hi! This is an AI agent from Chitkara University. How may I help you?"
+    if call_sid:
+        try:
+            save_conversation(call_sid, "CALL_INITIATED", initial_greeting)
+            print(f"💾 Initial greeting saved to database for call {call_sid}")
+        except Exception as e:
+            print(f"⚠️ Failed to save initial greeting: {e}")
+    
     stream_url = f"wss://{BASE_URL.replace('https://', '')}/twilio-stream"
 
     twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="alice">Hi! This is an AI agent from Chitkara University. How may I help you?</Say>
+  <Say voice="alice"><prosody rate="slow">{initial_greeting}</prosody></Say>
   <Start>
     <Stream url="{stream_url}" />
   </Start>
@@ -120,6 +153,22 @@ async def debug_states():
         "call_sids": list(state_manager._call_states.keys())
     }
 
+
+
+@app.post("/call-status")       #for db to update the status
+async def call_status(request: Request):
+    """Receive Twilio call status updates"""
+    form = await request.form()
+    call_sid = form.get("CallSid")
+    status = form.get("CallStatus")
+
+    print(f"📡 Received Twilio status update: {call_sid} -> {status}")
+
+    # Update the database
+    update_call_status(call_sid, status)
+
+    return "OK"
+
 @app.post("/speech-complete/{call_sid}")
 async def speech_complete(call_sid: str, request: Request):
     """Webhook called when Twilio finishes speaking - PROTECTED"""
@@ -128,22 +177,16 @@ async def speech_complete(call_sid: str, request: Request):
     
     print(f"📣 [WEBHOOK] Speech complete for {call_sid}")
     
-    # ✅ LAYER 1: Check if webhook is already being processed (duplicate prevention)
+    # Simple duplicate prevention
     if not state_manager.start_webhook_processing(call_sid):
-        print(f"🚫 [WEBHOOK] Already processing webhook for {call_sid}, ignoring duplicate")
-        return Response(
-            content='<?xml version="1.0" encoding="UTF-8"?><Response><Pause length="3600"/></Response>', 
-            media_type="application/xml"
-        )
+        print(f"🚫 [WEBHOOK] Duplicate webhook ignored for {call_sid}")
+        return Response(content='<?xml version="1.0" encoding="UTF-8"?><Response></Response>', media_type="application/xml")
     
     try:
-        # ✅ LAYER 2: Check if call is active
+        # Simple check - if call ended, just return
         if not state_manager.is_call_active(call_sid):
             print(f"⚠️ Call {call_sid} already ended")
-            return Response(
-                content='<?xml version="1.0" encoding="UTF-8"?><Response></Response>', 
-                media_type="application/xml"
-            )
+            return Response(content='<?xml version="1.0" encoding="UTF-8"?><Response></Response>', media_type="application/xml")
         
         # Check if we should end call
         call_state = state_manager._call_states.get(call_sid, {})

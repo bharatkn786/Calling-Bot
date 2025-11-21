@@ -26,6 +26,7 @@ from llama_index.llms.gemini import Gemini
 import os
 import sys
 import json
+import time
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 from pathlib import Path
@@ -33,6 +34,26 @@ import config
 import asyncio
 
 from sentence_transformers import SentenceTransformer
+
+
+# 
+# Safe query function with retry logic for the gemini to pass to avoid the 503 error of gemini overloading 
+#and connected tto the query_rag_system function with line 315
+def safe_query_with_retry(query_engine, prompt, retries=3):
+    """Query with retry logic for handling API overload gracefully"""
+    for attempt in range(retries):
+        try:
+            response = query_engine.query(prompt)
+            if response:
+                return str(response)
+        except Exception as e:
+            if "503" in str(e) or "overloaded" in str(e).lower():
+                wait = (attempt + 1) * 3  # 3s, 6s, 9s
+                print(f"⚠️ Gemini overloaded, retrying in {wait}s... (attempt {attempt + 1}/{retries})")
+                time.sleep(wait)
+                continue
+            raise e
+    return "I'm having trouble processing your request right now. Please try again shortly."
 
 # Configure debug handler for visibility into retrieval process
 llama_debug = LlamaDebugHandler(print_trace_on_end=True)
@@ -255,14 +276,6 @@ Response (CONTINUE: [answer] FOLLOWUP: [question] OR GOODBYE: [farewell]):"""
 def query_rag_system(query_text, conversation_context="", streaming=True):
     """
     Query the RAG system with a user question and conversation history.
-    
-    Args:
-        query_text: User's question
-        conversation_context: Previous conversation history
-        streaming: Whether to stream the response
-    
-    Returns:
-        Response string or streaming response object
     """
     # Ensure RAG system is initialized
     rag_components = create_rag_system()
@@ -291,33 +304,34 @@ def query_rag_system(query_text, conversation_context="", streaming=True):
         
         # Print ONLY the full content that's being passed to the LLM
         print("\n=== DATA BEING PASSED TO THE LLM ===")
-        for node in retrieved_nodes:
-            print(f"\n{node.get_content()}")
-            print("=" * 80)
+        if retrieved_nodes:  # Simple check
+            for node in retrieved_nodes:
+                try:
+                    print(f"\n{node.get_content()}")
+                    print("=" * 80)
+                except:
+                    continue  # Skip problematic nodes
         
         start_time = datetime.now()
-        response = query_engine.query(enhanced_prompt)
+        
+        # Use safe retry logic for Gemini API calls
+        response_text = safe_query_with_retry(query_engine, enhanced_prompt)
+        
         end_time = datetime.now()
         duration = (end_time - start_time).total_seconds()
         print(f"✓ Query completed in {duration:.2f} seconds")
         
-        # Validate response
-        if not response or str(response).strip() == "":
-            return "I'm sorry, I couldn't generate a proper response. Could you please repeat your question?"
+        # Simple response handling
+        if response_text and response_text != "I'm having trouble processing your request right now. Please try again shortly.":
+            return response_text
         
-        # For streaming response, return the response object directly
-        if streaming and hasattr(response, 'get_response'):
-            return response
-        
-        # For non-streaming, get the string response
-        response_text = str(response)
-        return response_text
-    
-    except Exception as e:
-        error_message = f"Error during RAG query: {str(e)}"
-        print(f"❌ {error_message}")
         return "I'm having trouble processing your request right now. Could you please try again?"
-
+        
+    except Exception as e:
+        print(f"❌ Error during RAG query: {str(e)}")
+        return "I'm having trouble processing your request right now. Could you please try again?"
+    
+    
 # Function to setup and query the system
 def setup_and_query(query_text, conversation_context="", rebuild_index=False):
     """
@@ -473,8 +487,9 @@ if __name__ == "__main__":
                 print("\n🤖 Answer:\n", response)
                 
                 # Store conversation for context
-                conversation_history_list.append(user_query)
-                conversation_history_list.append(response)
+                if response and response.strip():
+                    conversation_history_list.append(user_query)
+                    conversation_history_list.append(response)
                 
                 # Keep only the last 3 exchanges for context
                 if len(conversation_history_list) > 6:
@@ -484,8 +499,11 @@ if __name__ == "__main__":
                 conversation_context = "\n\nPrevious exchanges:\n"
                 for i in range(0, len(conversation_history_list), 2):
                     if i + 1 < len(conversation_history_list):
-                        conversation_context += f"User asked: {conversation_history_list[i]}\n"
-                        conversation_context += f"Assistant responded: {conversation_history_list[i+1]}\n\n"
+                        question = conversation_history_list[i]
+                        answer = conversation_history_list[i+1]
+                        if question and answer:  # Additional validation
+                            conversation_context += f"User asked: {question}\n"
+                            conversation_context += f"Assistant responded: {answer}\n\n"
                 
                 question_count += 1
                 

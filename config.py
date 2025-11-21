@@ -54,9 +54,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from state_manager import StateManager
 
 # Base URL for webhooks
-BASE_URL = "https://niagara-faqs-mba-wagon.trycloudflare.com"
-
-# Force reload of environment variables
+BASE_URL = "https://times-applying-fine-suffering.trycloudflare.com"
 load_dotenv(override=True)
 
 # Environment Variables
@@ -67,6 +65,9 @@ TWILIO_AUTH_TOKEN = os.getenv("twilio_token")
 twilio_from_number=os.getenv("YOUR_TWILIO_PHONE_NUMBER")
 # Initialize clients
 twilio_client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
+
+
+
 
 # Use a model with higher quota limits or fall back to another model
 # Options: gemini-1.0-pro has higher quota limits than gemini-2.5-flash
