@@ -44,15 +44,18 @@ def safe_query_with_retry(query_engine, prompt, retries=3):
     for attempt in range(retries):
         try:
             response = query_engine.query(prompt)
-            if response:
+            if response and str(response).strip():
                 return str(response)
         except Exception as e:
             if "503" in str(e) or "overloaded" in str(e).lower():
-                wait = (attempt + 1) * 3  # 3s, 6s, 9s
+                wait = (attempt + 1) * 3
                 print(f"⚠️ Gemini overloaded, retrying in {wait}s... (attempt {attempt + 1}/{retries})")
                 time.sleep(wait)
                 continue
-            raise e
+            if attempt == retries - 1:  # Last attempt, re-raise
+                raise e
+            time.sleep(1)
+    
     return "I'm having trouble processing your request right now. Please try again shortly."
 
 # Configure debug handler for visibility into retrieval process
@@ -304,11 +307,13 @@ def query_rag_system(query_text, conversation_context="", streaming=True):
         
         # Print ONLY the full content that's being passed to the LLM
         print("\n=== DATA BEING PASSED TO THE LLM ===")
-        if retrieved_nodes:  # Simple check
+        if retrieved_nodes:
             for node in retrieved_nodes:
                 try:
-                    print(f"\n{node.get_content()}")
-                    print("=" * 80)
+                    content = node.get_content() if hasattr(node, 'get_content') else str(node)
+                    if content:
+                        print(f"\n{content}")
+                        print("=" * 80)
                 except:
                     continue  # Skip problematic nodes
         
@@ -321,8 +326,8 @@ def query_rag_system(query_text, conversation_context="", streaming=True):
         duration = (end_time - start_time).total_seconds()
         print(f"✓ Query completed in {duration:.2f} seconds")
         
-        # Simple response handling
-        if response_text and response_text != "I'm having trouble processing your request right now. Please try again shortly.":
+        # Simple response validation
+        if response_text and response_text.strip():
             return response_text
         
         return "I'm having trouble processing your request right now. Could you please try again?"

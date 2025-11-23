@@ -494,8 +494,18 @@ async def process_university_query(call_sid: str, user_input: str):
     if "FOLLOWUP:" in main_response:
         parts = main_response.split("FOLLOWUP:", 1)
         main_response = parts[0].strip()
-        followup_question = parts[1].strip()
-        print(f"✅ Gemini generated follow-up: {followup_question}")
+        
+        # ✅ FIXED: Check if parts array has more than one element before accessing parts[1]
+        if len(parts) > 1 and parts[1].strip():
+            followup_question = parts[1].strip()
+            print(f"✅ Gemini generated follow-up: {followup_question}")
+        else:
+            # Fallback if FOLLOWUP: exists but no content after it
+            if detected_lang == 'hi':
+                followup_question = "क्या आप चितकारा विश्वविद्यालय के बारे में कुछ और जानना चाहेंगे?"
+            else:
+                followup_question = "Is there anything else you would like to know about Chitkara University?"
+            print(f"⚠️ FOLLOWUP: found but empty, using default")
     else:
         # Fallback if Gemini didn't generate follow-up
         if detected_lang == 'hi':

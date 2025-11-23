@@ -512,7 +512,7 @@ to_number = "+919996420826"   # Must be string with +
 #                                    input_start_time=asyncio.get_event_loop().time())
 #     print(f"🎤 Now WAITING_INPUT for call {call_sid}")
 
-
+#for tts
 async def speak_async(call_sid: str, text: str, hangup: bool = False, is_followup: bool = False):
     """Non-blocking TTS - returns immediately, webhook handles completion"""
     print(f"🔊 [ASYNC] Speaking to {call_sid}: {text[:50]}...")
