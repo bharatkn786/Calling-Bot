@@ -564,18 +564,30 @@ async def speak_async(call_sid: str, text: str, hangup: bool = False, is_followu
     
     # ✅ ALWAYS use <Redirect> to know when speech finishes
     # The webhook will handle state changes properly
-    # Using <prosody rate="slow"> to reduce speaking speed
+    # Using <prosody rate="slow"> for clear but not overly slow speech
     twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="{voice}" language="{language_code}"><prosody rate="x-slow">{cleaned_text}</prosody></Say>
+  <Say voice="{voice}" language="{language_code}"><prosody rate="slow">{cleaned_text}</prosody></Say>
   <Redirect method="POST">{webhook_url}</Redirect>
 </Response>"""
     
     try:
         twilio_client.calls(call_sid).update(twiml=twiml)
         print(f"✅ [ASYNC] TTS initiated with webhook callback")
+        print(f"🔗 Webhook URL: {webhook_url}")
         return True
     except Exception as e:
-        print(f"❌ [ASYNC] TTS failed: {e}")
+        error_msg = str(e)
+        print(f"❌ [ASYNC] TTS failed: {error_msg}")
+        
+        # Detect specific tunnel-related errors
+        if "530" in error_msg or "unregistered" in error_msg.lower():
+            print(f"🔴 TUNNEL ERROR DETECTED: Cloudflare tunnel is down!")
+            print(f"   Run: python test_tunnel.py to diagnose")
+        elif "not in-progress" in error_msg.lower():
+            print(f"⚠️ Call already ended (race condition)")
+        elif "timeout" in error_msg.lower():
+            print(f"⚠️ Network timeout - possible tunnel instability")
+        
         state_manager.end_call(call_sid)
         return False

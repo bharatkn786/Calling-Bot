@@ -3,7 +3,7 @@ import StatsCards from "./components/StatsCards";
 import CallsChart from "./components/CallsChart";
 import ActiveCallsTable from "./components/ActiveCallsTable";
 import ConversationModal from "./components/ConversationModal";
-import { fetchSummary, fetchActiveCalls } from "./api";
+import { fetchSummary, fetchCalls } from "./api";
 
 function App() {  
   const [activeCalls, setActiveCalls] = useState([]);
@@ -19,8 +19,9 @@ function App() {
       const summaryResponse = await fetchSummary();
       if (summaryResponse.success) setSummary(summaryResponse.data);
 
-      const activeResponse = await fetchActiveCalls();
-      if (activeResponse.success) setActiveCalls(activeResponse.data);
+      // Fetch ALL calls instead of just active ones
+      const allCallsResponse = await fetchCalls();
+      if (allCallsResponse.success) setActiveCalls(allCallsResponse.data);
 
     } catch (error) {
       console.error("Error loading data:", error);

@@ -193,14 +193,14 @@ async def twilio_stream_websocket(websocket: WebSocket):
             last_speech_time = asyncio.get_event_loop().time()
 
             async def handle_timeout():
-                await asyncio.sleep(4)
+                await asyncio.sleep(3)  #chnaged from 4 to 3
                 if not state_manager.is_call_active(call_sid):
                     return
                 state = state_manager.get_call_state(call_sid)
                 if state.get("status") != "WAITING_INPUT":
                     return
                 if current_transcript.strip():
-                    print(f"⏰ 5s silence — processing transcript: '{current_transcript}'")
+                    print(f"⏰ 3s silence — processing transcript: '{current_transcript}'")
                     await process_user_input()
                 else:
                     # No transcript but timer expired - start silence detection
@@ -235,19 +235,29 @@ async def twilio_stream_websocket(websocket: WebSocket):
                     elif message["event"] == "media":
                         payload = base64.b64decode(message["media"]["payload"])
                         try:
-                            await deepgram_ws.send(payload)
+                            if deepgram_ws and hasattr(deepgram_ws, 'send'):
+                                await deepgram_ws.send(payload)
                         except Exception as e:
-                            deepgram_reconnect_count += 1
-                            if deepgram_reconnect_count > max_deepgram_reconnects:
-                                print(f"❌ Max Deepgram reconnection attempts reached in audio forward. Ending call.")
-                                cleanup()
-                                break
-                            print(f"🚨 Lost Deepgram during send: {e} (Attempt {deepgram_reconnect_count}/{max_deepgram_reconnects})")
-                            deepgram_ws = await connect_to_deepgram()
-                            if not deepgram_ws:
-                                print("❌ Failed to reconnect to Deepgram in audio forward. Ending call.")
-                                cleanup()
-                                break
+                            # Don't increment counter for simple send errors
+                            if "no close frame" in str(e).lower() or "close" in str(e).lower():
+                                print(f"⚠️ Deepgram send warning: {e}")
+                                # Try to reconnect but don't fail the call
+                                try:
+                                    deepgram_ws = await connect_to_deepgram()
+                                except:
+                                    pass  # Continue with existing connection
+                            else:
+                                deepgram_reconnect_count += 1
+                                if deepgram_reconnect_count > max_deepgram_reconnects:
+                                    print(f"❌ Max Deepgram reconnection attempts reached in audio forward. Ending call.")
+                                    cleanup()
+                                    break
+                                print(f"🚨 Lost Deepgram during send: {e} (Attempt {deepgram_reconnect_count}/{max_deepgram_reconnects})")
+                                deepgram_ws = await connect_to_deepgram()
+                                if not deepgram_ws:
+                                    print("❌ Failed to reconnect to Deepgram in audio forward. Ending call.")
+                                    cleanup()
+                                    break
 
                     elif message["event"] == "stop":
                         print(f"🛑 Call stopped: {call_sid}")
@@ -311,10 +321,9 @@ async def twilio_stream_websocket(websocket: WebSocket):
                         break
                     
                     # Get current call state
-                    current_status = state_manager.get_call_state(call_sid)
+                    current_status = state_manager.get_call_state(call_sid).get("status")
                     
-                    # Send silence packets ONLY during SPEAKING or PROCESSING
-                    # This prevents Deepgram timeout when bot is talking (no audio from user)
+                    # Send silence packets during SPEAKING or PROCESSING to prevent Deepgram timeout
                     if current_status in ["SPEAKING", "PROCESSING"]:
                         if deepgram_ws and hasattr(deepgram_ws, 'send'):
                             try:
@@ -356,10 +365,13 @@ async def twilio_stream_websocket(websocket: WebSocket):
             if deepgram_ws:
                 asyncio.create_task(close_deepgram())
 
-            # End call in state manager
+            # End call in state manager AND update database
             if call_sid:
                 state_manager.end_call(call_sid)
-                print("✅ Call cleanup complete")
+                # Update database status to completed
+                from database import update_call_status
+                update_call_status(call_sid, "completed")
+                print("✅ Call cleanup complete - status updated to completed")
 
         async def close_deepgram():
             if deepgram_ws:

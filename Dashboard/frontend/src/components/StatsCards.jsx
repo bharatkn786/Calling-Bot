@@ -8,8 +8,8 @@ const StatsCards = ({ summary, loading, onCardClick }) => {
   };
 
   const totalCalls = summary ? summary.reduce((sum, item) => sum + item.count, 0) : 0;
-  const initializedCalls = getStatValue('initiated') + getStatValue('queued');
-  const inProgressCalls = getStatValue('answered') + getStatValue('processing') + getStatValue('in-progress');
+  const callingCalls = getStatValue('calling');
+  const inProgressCalls = getStatValue('processing') + getStatValue('in-progress');
   const completedCalls = getStatValue('completed');
   const failedCalls = getStatValue('failed') + getStatValue('busy') + getStatValue('no-answer');
 
@@ -23,8 +23,8 @@ const StatsCards = ({ summary, loading, onCardClick }) => {
       status: 'total'
     },
     {
-      title: 'Pending',
-      value: initializedCalls,
+      title: 'Calling',
+      value: callingCalls,
       icon: '🕰️',
       bgColor: 'bg-yellow-200',
       textColor: 'text-yellow-800',
@@ -39,7 +39,7 @@ const StatsCards = ({ summary, loading, onCardClick }) => {
       status: 'in-progress'
     },
     {
-      title: 'Resolved',
+      title: 'Completed',
       value: completedCalls,
       icon: '✅',
       bgColor: 'bg-green-200',
@@ -47,7 +47,7 @@ const StatsCards = ({ summary, loading, onCardClick }) => {
       status: 'completed'
     },
     {
-      title: 'Escalated',
+      title: 'Failed/Not-Answered',
       value: failedCalls,
       icon: '🚨',
       bgColor: 'bg-red-200',

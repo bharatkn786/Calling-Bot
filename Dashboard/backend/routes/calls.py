@@ -37,7 +37,8 @@ def get_call_status_summary():
 @router.get("/active")
 def get_active_calls():
     try:
-        active_statuses = ["answered", "processing", "in-progress"]
+        # Active = calls that are ongoing (not completed/failed/no-answer/busy)
+        active_statuses = ["initiated", "calling", "queued", "ringing", "in-progress"]
         calls = list(
             calls_collection.find(
                 {"status": {"$in": active_statuses}}, 

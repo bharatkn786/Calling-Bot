@@ -392,7 +392,7 @@ async def process_university_query(call_sid: str, user_input: str):
                     conversation_context, 
                     call_sid=call_sid
                 )),
-                timeout=30.0
+                timeout=45.0  # Increased from 30s to handle Gemini overload retries
             )
             
             # Validate response
@@ -402,7 +402,7 @@ async def process_university_query(call_sid: str, user_input: str):
             print(f"🤖 Improved RAG-enhanced response: {response}")
             
         except asyncio.TimeoutError:
-            print(f"⏰ RAG query timeout after 20 seconds")
+            print(f"⏰ RAG query timeout after 45 seconds")
             response = "I'm having trouble processing your request right now. Could you please repeat your question?"
         except Exception as e:
             print(f"❌ RAG Error: {e}")

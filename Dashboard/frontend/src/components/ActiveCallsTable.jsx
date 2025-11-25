@@ -2,15 +2,50 @@ import React, { useState } from 'react';
 
 const ActiveCallsTable = ({ calls, loading, onCallClick }) => {
   const [statusFilter, setStatusFilter] = useState('All Active');
+  const [currentPage, setCurrentPage] = useState(1);
+  const callsPerPage = 10;
 
   // Filter calls based on status
   const filteredCalls = calls.filter(call => {
-    const matchesStatus = 
-      statusFilter === 'All Active' || 
-      call.status === statusFilter.toLowerCase();
-
-    return matchesStatus;
+    if (statusFilter === 'All Active') {
+      // Show only active calls (not completed/failed/no-answer/busy)
+      const activeStatuses = ['initiated', 'calling', 'queued', 'ringing', 'in-progress'];
+      return activeStatuses.includes(call.status);
+    }
+    
+    // Match against the specific filter value
+    return call.status === statusFilter;
   });
+
+  // Sort by created_at in descending order (latest first)
+  const sortedCalls = [...filteredCalls].sort((a, b) => {
+    const dateA = new Date(a.created_at);
+    const dateB = new Date(b.created_at);
+    return dateB - dateA; // Descending order (newest first)
+  });
+
+  // Pagination logic
+  const totalPages = Math.ceil(sortedCalls.length / callsPerPage);
+  const indexOfLastCall = currentPage * callsPerPage;
+  const indexOfFirstCall = indexOfLastCall - callsPerPage;
+  const currentCalls = sortedCalls.slice(indexOfFirstCall, indexOfLastCall);
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
+  // Reset to page 1 when filter changes
+  React.useEffect(() => {
+    setCurrentPage(1);
+  }, [statusFilter]);
 
   const getStatusBadge = (status) => {
     const statusMap = {
@@ -39,11 +74,14 @@ const ActiveCallsTable = ({ calls, loading, onCallClick }) => {
     return new Date(dateString).toLocaleString();
   };
 
-  const formatDuration = (createdAt) => {
-    if (!createdAt) return 'N/A';
-    const start = new Date(createdAt);
-    const now = new Date();
-    const diffMs = now - start;
+  const formatDuration = (call) => {
+    if (!call.created_at) return 'N/A';
+    
+    const start = new Date(call.created_at);
+    // Always use updated_at (or created_at if not updated yet)
+    const end = call.updated_at ? new Date(call.updated_at) : start;
+    
+    const diffMs = end - start;
     const minutes = Math.floor(diffMs / 60000);
     const seconds = Math.floor((diffMs % 60000) / 1000);
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
@@ -78,10 +116,12 @@ const ActiveCallsTable = ({ calls, loading, onCallClick }) => {
             onChange={(e) => setStatusFilter(e.target.value)}
           >
             <option value="All Active">All Active</option>
-            <option value="answered">Answered</option>
-            <option value="processing">Processing</option>
             <option value="in-progress">In Progress</option>
-            <option value="ringing">Ringing</option>
+            <option value="calling">Calling</option>
+           
+            <option value="completed">Completed</option>
+            
+                 <option value="no-answer">No Answer</option>
           </select>
         </div>
       </div>
@@ -112,14 +152,14 @@ const ActiveCallsTable = ({ calls, loading, onCallClick }) => {
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
-            {filteredCalls.length === 0 ? (
+            {currentCalls.length === 0 ? (
               <tr>
                 <td colSpan="6" className="px-8 py-12 text-center text-gray-500 text-2xl">
                   {calls.length === 0 ? 'No active calls found.' : 'No calls match your criteria.'}
                 </td>
               </tr>
             ) : (
-              filteredCalls.map((call) => (
+              currentCalls.map((call) => (
                 <tr
                   key={call.call_sid}
                   className="hover:bg-gray-50 cursor-pointer"
@@ -151,7 +191,7 @@ const ActiveCallsTable = ({ calls, loading, onCallClick }) => {
                     {getStatusBadge(call.status)}
                   </td>
                   <td className="px-8 py-6 whitespace-nowrap text-2xl text-gray-900">
-                    {formatDuration(call.created_at)}
+                    {formatDuration(call)}
                   </td>
                   <td className="px-8 py-6 whitespace-nowrap text-2xl text-gray-900">
                     {formatDateTime(call.created_at)}
@@ -174,10 +214,44 @@ const ActiveCallsTable = ({ calls, loading, onCallClick }) => {
         </table>
       </div>
 
-      {/* Footer */}
-      <div className="px-8 py-4 bg-gray-50 border-t text-lg text-gray-500">
-        Showing {filteredCalls.length} of {calls.length} active calls
-        {filteredCalls.length !== calls.length && ` (filtered)`}
+      {/* Pagination Footer */}
+      <div className="px-8 py-4 bg-gray-50 border-t flex items-center justify-between">
+        <div className="text-lg text-gray-500">
+          Showing {indexOfFirstCall + 1}-{Math.min(indexOfLastCall, sortedCalls.length)} of {sortedCalls.length} calls
+          {sortedCalls.length !== calls.length && ` (filtered)`}
+        </div>
+        
+        {totalPages > 1 && (
+          <div className="flex items-center gap-4">
+            <button
+              onClick={handlePrevPage}
+              disabled={currentPage === 1}
+              className={`px-6 py-3 rounded-lg text-xl font-semibold transition-all ${
+                currentPage === 1
+                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                  : 'bg-blue-600 text-white hover:bg-blue-700 shadow-md'
+              }`}
+            >
+              ← Previous
+            </button>
+            
+            <span className="text-xl font-medium text-gray-700">
+              Page {currentPage} of {totalPages}
+            </span>
+            
+            <button
+              onClick={handleNextPage}
+              disabled={currentPage === totalPages}
+              className={`px-6 py-3 rounded-lg text-xl font-semibold transition-all ${
+                currentPage === totalPages
+                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                  : 'bg-blue-600 text-white hover:bg-blue-700 shadow-md'
+              }`}
+            >
+              Next →
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -66,7 +66,7 @@ callback_manager = CallbackManager([llama_debug])
 llm = Gemini(
     api_key=config.GOOGLE_API_KEY, 
     model_name="gemini-2.5-flash",
-    temperature=0.1,
+    temperature=0.0,  # Reduced for faster, more deterministic responses
     streaming=True  # Enable streaming
 )
 embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-small-en-v1.5")
