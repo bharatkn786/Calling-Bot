@@ -135,7 +135,7 @@ async def generate_twiml(request: Request):
 
     twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="alice"><prosody rate="slow">{initial_greeting}</prosody></Say>
+  <Say voice="Polly.Aditi">{initial_greeting}</Say>
   <Start>
     <Stream url="{stream_url}" />
   </Start>
@@ -245,7 +245,7 @@ def twilio_response(gather=False):
     if gather:
         gather_instance = Gather(input='speech', action='/transcribe', method='POST',
                                  speechTimeout='auto', language='en-US', enhanced=True)
-        gather_instance.say("", voice="alice")
+        gather_instance.say("", voice="Polly.Aditi")
         response.append(gather_instance)
         # Fallback pause to keep call alive in case of timeout
         response.pause(length=3600)

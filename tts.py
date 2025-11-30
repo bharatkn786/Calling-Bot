@@ -547,16 +547,17 @@ async def speak_async(call_sid: str, text: str, hangup: bool = False, is_followu
     
     cleaned_text = clean_text_for_twiml(text)
     
-    # Detect language
-    has_hindi = any(0x0900 <= ord(c) <= 0x097F for c in text)
+    # # Detect language
+    # has_hindi = any(0x0900 <= ord(c) <= 0x097F for c in text)
     detected_lang = state_manager.get_language(call_sid)
     
-    if has_hindi or detected_lang == 'hi':
+    if detected_lang == 'hi':
         language_code = "hi-IN"
-        voice = "Google.hi-IN-Chirp3-HD-Aoede"
+        voice = "Polly.Aditi"  # Changed from Google voice to Polly.Aditi
     else:
         language_code = "en-US"
-        voice = "alice"
+        # voice = "alice"
+        voice = "Polly.Aditi"
     
     # Build webhook URL
     from config import BASE_URL
@@ -567,7 +568,7 @@ async def speak_async(call_sid: str, text: str, hangup: bool = False, is_followu
     # Using <prosody rate="slow"> for clear but not overly slow speech
     twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="{voice}" language="{language_code}"><prosody rate="slow">{cleaned_text}</prosody></Say>
+  <Say voice="{voice}" language="{language_code}" >{cleaned_text}</Say>
   <Redirect method="POST">{webhook_url}</Redirect>
 </Response>"""
     
