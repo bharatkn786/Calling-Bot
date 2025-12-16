@@ -54,7 +54,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from state_manager import StateManager
 
 # Base URL for webhooks
-BASE_URL = "https://skins-like-halifax-sunglasses.trycloudflare.com"
+BASE_URL = "https://associates-assure-cardiovascular-bomb.trycloudflare.com"
 load_dotenv(override=True)
 
 # Environment Variables
